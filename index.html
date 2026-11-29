@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Dakar Menu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: deep brown masthead with a mustard diamond lattice and glow, scalloped mustard edge, sticky mustard-active category rail, specials in tinted panels, plain hairline lists below, brown footer with the contact number, floating Order button. Colours come from the printed menu: mustard yellow on chocolate brown. */
+:root {
+  --bg: #F6F3EC;
+  --surface: #ECE6DA;
+  --fg: #2B1915;
+  --muted: #6A5A55;
+  --line: #DED5C7;
+  --accent: #8E2B1F;       /* chilli red, used for eyebrows */
+  --gold: #E5AE1C;         /* mustard from the printed menu */
+  --on-gold: #2B1915;
+  --ink: #38201B;          /* masthead and footer, dark in both themes */
+  --ink-fg: #F6F1EA;
+  --ink-muted: #CDB9AF;
+  --veg: #1F7A45;
+  --nonveg: #B3261E;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1A1210; --surface: #261A17; --fg: #F0E8E2; --muted: #B5A39C; --line: #3B2C28;
+    --accent: #EDB82B; --ink: #120B0A; --veg: #4CC37E; --nonveg: #F0675F; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1A1210; --surface: #261A17; --fg: #F0E8E2; --muted: #B5A39C; --line: #3B2C28;
+  --accent: #EDB82B; --ink: #120B0A; --veg: #4CC37E; --nonveg: #F0675F; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--ink);
+}
+.gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.inner { max-width: 640px; margin: 0 auto; }
+
+/* Masthead */
+.mast {
+  color: var(--ink-fg);
+  background:
+    radial-gradient(90% 75% at 100% 0%, rgba(229,174,28,.26), transparent 62%),
+    repeating-linear-gradient(45deg, rgba(229,174,28,.09) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(229,174,28,.09) 0 1px, transparent 1px 26px),
+    var(--ink);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 36px);
+  padding-bottom: 34px;
+}
+.mast .kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; font-weight: 600; }
+.mast h1 {
+  font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 22vw, 6.6rem);
+  line-height: .85; letter-spacing: -.035em; margin: 0; text-transform: uppercase;
+}
+.mast .tagline { margin: 14px 0 0; font-style: italic; font-size: 1.15rem; color: var(--gold); }
+.mast .sub { margin: 6px 0 0; color: var(--ink-muted); }
+.mast .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.btn {
+  display: inline-block; background: var(--gold); color: var(--on-gold); font-weight: 600; text-decoration: none;
+  border-radius: 999px; padding: 11px 20px; font-size: 15px;
+}
+.btn:focus-visible { outline: 2px solid var(--ink-fg); outline-offset: 3px; }
+.open {
+  display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-fg);
+  border: 1px solid rgba(246,241,234,.28); border-radius: 999px; padding: 9px 14px;
+}
+.open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+.zig {
+  height: 10px; background-color: var(--gold);
+  background-image: radial-gradient(circle at 10px 0, var(--ink) 9px, transparent 10px);
+  background-size: 20px 10px; background-repeat: repeat-x;
+}
+
+/* Sticky rail */
+.rail {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.rail .inner { display: flex; align-items: center; gap: 10px; padding-block: 10px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex: none; font: inherit; font-weight: 500; font-size: 14px; color: var(--fg);
+  background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  padding: 7px 14px; cursor: pointer; white-space: nowrap;
+}
+.chip[hidden] { display: none; }
+.chip[aria-current="true"] { background: var(--gold); color: var(--on-gold); border-color: var(--gold); font-weight: 600; }
+.vegtoggle {
+  flex: none; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; font-weight: 500;
+  color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px;
+  padding: 6px 12px 6px 8px; cursor: pointer;
+}
+.vegtoggle[aria-pressed="true"] { border-color: var(--veg); background: color-mix(in srgb, var(--veg) 16%, transparent); }
+.chip:focus-visible, .vegtoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Sections */
+main { padding-block: 4px 24px; }
+section { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); padding-top: 30px; }
+section[hidden] { display: none; }
+.eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.sec-head h2 {
+  font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1.05; letter-spacing: -.02em; margin: 0;
+  text-wrap: balance;
+}
+.sec-head h2::after { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--gold); margin-top: 8px; }
+.sec-head .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-bottom: 2px; }
+.sec-note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+/* Specials sit in a tinted panel */
+section.feature {
+  margin-top: 26px; padding: 18px 16px 6px; border-radius: 18px;
+  background: color-mix(in srgb, var(--gold) 15%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--bg));
+  --line: color-mix(in srgb, var(--gold) 38%, var(--bg));
+}
+section.feature + section.feature { margin-top: 16px; }
+
+ul.dishes { list-style: none; margin: 0; padding: 0; }
+.dish {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px;
+  padding-block: 14px; border-bottom: 1px solid var(--line);
+}
+.dish:last-child { border-bottom: 0; }
+.dish[hidden] { display: none; }
+.dish h3 { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.dish p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; max-width: 46ch; }
+.tag {
+  display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 1px 6px;
+}
+
+/* Prices: soft mustard pills, half and full stacked */
+.prices {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right;
+}
+.pv {
+  font-weight: 600; background: color-mix(in srgb, var(--gold) 26%, transparent);
+  border-radius: 999px; padding: 2px 11px;
+}
+.pv small {
+  font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-right: 7px;
+}
+.pv.ask { background: transparent; border: 1px dashed var(--line); font-weight: 500; font-size: 14px; color: var(--muted); }
+.unit { font-size: 12px; color: var(--muted); padding-right: 4px; }
+
+/* Veg / non-veg mark (India food-labelling convention) */
+.mark {
+  width: 16px; height: 16px; margin-top: 3px; border: 1.5px solid var(--nonveg); border-radius: 3px;
+  display: grid; place-items: center;
+}
+.mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nonveg); }
+.mark.veg { border-color: var(--veg); }
+.mark.veg::after { background: var(--veg); }
+.vegtoggle .mark { margin: 0; }
+
+.empty { color: var(--muted); padding: 32px 0; text-align: center; }
+
+/* Footer */
+footer {
+  background: var(--ink); color: var(--ink-muted); font-size: 14px;
+  padding-top: 30px; padding-bottom: 36px;
+}
+footer h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--ink-fg); margin: 0 0 4px; letter-spacing: -.01em; }
+footer p { margin: 0 0 8px; }
+footer .contact {
+  display: block; font-family: var(--font-display); font-weight: 700; font-size: 2rem; letter-spacing: .01em;
+  color: var(--gold); font-variant-numeric: tabular-nums; user-select: all; margin: 4px 0 10px;
+}
+footer .legend { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; margin-top: 16px; font-size: 13px; }
+footer .legend span { display: inline-flex; align-items: center; gap: 6px; }
+footer .legend .mark { margin: 0; }
+
+/* Floating order button */
+.fab {
+  position: fixed; z-index: 6;
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--gold); color: var(--on-gold); font-weight: 600; font-size: 15px; text-decoration: none;
+  border-radius: 999px; padding: 12px 20px; box-shadow: 0 6px 18px rgba(0,0,0,.3);
+}
+.fab:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+</head>
+<body>
+<header class="mast gutter">
+  <div class="inner">
+    <p class="kicker">Menu</p>
+    <h1>Dakar</h1>
+    <p class="tagline">Har niwale me pyar</p>
+    <p class="sub">Bengali, North Indian and Chinese.</p>
+    <div class="actions">
+      <span class="open">Open 11:00 AM to 10:00 PM</span>
+    </div>
+  </div>
+</header>
+<div class="zig" aria-hidden="true"></div>
+
+<nav class="rail gutter" aria-label="Menu sections">
+  <div class="inner">
+    <div class="chips" id="chips"></div>
+    <button class="vegtoggle" id="vegtoggle" type="button" aria-pressed="false"><span class="mark veg" aria-hidden="true"></span>Veg only</button>
+  </div>
+</nav>
+
+<main class="gutter">
+  <div class="inner" id="menu"></div>
+</main>
+
+<footer class="gutter">
+  <div class="inner">
+    <h2>Order from Dakar</h2>
+    <p>Call or WhatsApp</p>
+    <span class="contact">9119952533</span>
+    <p>Open 11:00 AM to 10:00 PM. Prices are in Indian rupees. Please tell us about any allergies when you order.</p>
+    <div class="legend">
+      <span><i class="mark veg" aria-hidden="true"></i>Vegetarian</span>
+      <span><i class="mark" aria-hidden="true"></i>Non-vegetarian (egg included)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---- Edit the menu here. v: true = vegetarian. p = one price; h / f = half / full price; u = small note under the price; d = description; t = tag; ask: true = no price shown. feature: true = tinted panel, eyebrow = small label above the title. ---- */
+var MENU = [
+  { id: "weekend", title: "Bengali Special", eyebrow: "Weekend special", feature: true, items: [
+    { n: "Malai Chingri", v: false, p: 300, d: "4 pieces of medium prawn." },
+    { n: "Doi Potol", v: true, p: 100 },
+    { n: "Aloo Posto", v: true, p: 150 },
+    { n: "Bengali Non-Veg Thali", v: false, p: 400, d: "Aloo bhaja, 1 piece fish, 2 pieces chicken kosha, dal, bhaat, mishti doi, chatni and roshogolla." },
+    { n: "Bengali Veg Thali", v: true, ask: true, d: "Aloo bhaja, aloo posto, doi potol, matar paneer, dal, bhaat, mishti doi, chatni and roshogolla." }
+  ]},
+  { id: "kolkata", title: "Kolkata Specials", eyebrow: "Special menu", feature: true, items: [
+    { n: "Bhetki Fish Paturi", v: false, p: 200, u: "per piece" },
+    { n: "Bhetki Fish Fry", v: false, p: 200, u: "per piece" },
+    { n: "Jumbo Chicken Lollipop", v: false, p: 120, u: "2 pieces" },
+    { n: "Chicken Cheese Bomb", v: false, p: 120, u: "4 pieces" },
+    { n: "Bhetki Fish Ball", v: false, p: 150, u: "4 pieces" },
+    { n: "Veg Cheese Bomb", v: true, p: 80, u: "4 pieces" },
+    { n: "Veg Cutlet", v: true, p: 100, u: "2 pieces" }
+  ]},
+  { id: "snacks", title: "Snacks", items: [
+    { n: "Bread Roll", v: true, p: 40 },
+    { n: "Finger Fries", v: true, p: 80 },
+    { n: "Pyaj Pakoda", v: true, p: 100 },
+    { n: "Paneer Pakoda", v: true, p: 120 },
+    { n: "Chicken Cutlet", v: false, p: 90, u: "1 piece" },
+    { n: "Fish Cutlet", v: false, p: 100, u: "1 piece" },
+    { n: "Fish Finger", v: false, p: 160, u: "8 pieces" },
+    { n: "Fish Fry", v: false, p: 120, u: "1 piece" },
+    { n: "Keema Egg Devil", v: false, p: 50, u: "1 piece" }
+  ]},
+  { id: "combos", title: "Combos", items: [
+    { n: "Chilli Paneer + Fried Rice", v: true, p: 200 },
+    { n: "Radha Ballabhi + Aloo Dum", v: true, p: 100 },
+    { n: "Matar Kachuri + Aloo Dum", v: true, p: 100 },
+    { n: "Paneer Bhurji + Paratha", v: true, p: 140, u: "2 pieces paratha" },
+    { n: "Chicken Curry + Roti", v: false, p: 200, u: "4 pieces roti" },
+    { n: "Chicken Curry + Jeera Rice", v: false, p: 200 },
+    { n: "Chilli Chicken + Paratha", v: false, p: 180, u: "5 pieces chicken, 2 pieces paratha" },
+    { n: "Chilli Chicken + Fried Rice", v: false, p: 200, u: "5 pieces chicken" },
+    { n: "Kadhai Chicken + Roti", v: false, p: 240, u: "2 pieces chicken, 4 pieces roti" },
+    { n: "Fish Curry + Steamed Rice", v: false, p: 200, u: "2 pieces fish" },
+    { n: "Sarso Fish Jhal + Steamed Rice", v: false, p: 200, u: "2 pieces fish" },
+    { n: "Fish Chilli + Fried Rice", v: false, p: 200, u: "5 pieces fish" },
+    { n: "Egg Burji + Paratha", v: false, p: 120, u: "2 pieces paratha" }
+  ]},
+  { id: "thali", title: "Thali", items: [
+    { n: "Veg Thali", v: true, p: 120, d: "Half rice, half dal fry, 4 roti and seasonal sabji." },
+    { n: "Egg Thali", v: false, p: 140, d: "Half rice, egg curry (2 pieces) and 4 roti." },
+    { n: "Chicken Thali", v: false, p: 160, d: "Half rice, chicken curry (2 pieces) and 4 roti." },
+    { n: "Fish Thali", v: false, p: 200, d: "Half rice, fish curry or sarso jhal (2 pieces) and 4 roti." }
+  ]},
+  { id: "mains", title: "Main Course", note: "Half and full portions.", items: [
+    { n: "Arhar Dal", v: true, h: 80, f: 140 },
+    { n: "Dal Tadka", v: true, h: 100, f: 160 },
+    { n: "Aloo Jeera", v: true, h: 90, f: 140 },
+    { n: "Mix Veg", v: true, h: 110, f: 160 },
+    { n: "Seasonal Vegetable", v: true, h: 90, f: 140 },
+    { n: "Matar Paneer", v: true, h: 140, f: 220 },
+    { n: "Kadhai Paneer", v: true, h: 180, f: 300 },
+    { n: "Paneer Butter Masala", v: true, h: 190, f: 320 },
+    { n: "Paneer Bhurji", v: true, h: 110, f: 200 },
+    { n: "Egg Curry", v: false, p: 100 },
+    { n: "Chicken Curry", v: false, h: 150, f: 240 },
+    { n: "Mutton Keema Kaleji", v: false, h: 200, f: 340 },
+    { n: "Butter Chicken", v: false, h: 170, f: 280 },
+    { n: "Kadhai Chicken", v: false, h: 160, f: 270 },
+    { n: "Fish Curry", v: false, p: 150, u: "2 pieces" },
+    { n: "Sarso Fish Jhal", v: false, p: 150, u: "2 pieces" }
+  ]},
+  { id: "breads", title: "Breads & Rice", note: "Rice in half and full portions.", items: [
+    { n: "Paratha", v: true, p: 20 },
+    { n: "Rumali Roti", v: true, p: 15 },
+    { n: "Tawa Roti", v: true, p: 10 },
+    { n: "Butter Roti", v: true, p: 15 },
+    { n: "Tandoori Roti", v: true, p: 15 },
+    { n: "Tandoori Butter Roti", v: true, p: 20 },
+    { n: "Jeera Rice", v: true, h: 100, f: 150 },
+    { n: "Steamed Rice", v: true, h: 90, f: 140 },
+    { n: "Veg Fried Rice", v: true, h: 100, f: 150 }
+  ]},
+  { id: "chinese", title: "Chinese", note: "Half and full portions.", items: [
+    { n: "Paneer Chilli Dry", v: true, h: 120, f: 180 },
+    { n: "Paneer Chilli Gravy", v: true, h: 130, f: 200 },
+    { n: "Veg Manchurian Dry", v: true, h: 100, f: 140 },
+    { n: "Veg Manchurian Gravy", v: true, h: 110, f: 150 },
+    { n: "Chilli Potato", v: true, p: 150 },
+    { n: "Honey Chilli Potato", v: true, p: 170 },
+    { n: "Crispy Corn", v: true, p: 160 },
+    { n: "Chicken Chilli Dry", v: false, h: 100, f: 180 },
+    { n: "Chicken Chilli Gravy", v: false, h: 120, f: 200 },
+    { n: "Fish Chilli Dry", v: false, h: 140, f: 220 },
+    { n: "Fish Chilli Gravy", v: false, h: 100, f: 140 }
+  ]},
+  { id: "noodles", title: "Rice & Noodles", note: "Half and full portions.", items: [
+    { n: "Veg Fried Rice", v: true, h: 90, f: 160 },
+    { n: "Veg Shezwan Rice", v: true, h: 100, f: 170 },
+    { n: "Veg Noodles", v: true, h: 100, f: 160 },
+    { n: "Veg Chilli Garlic Noodles", v: true, h: 120, f: 180 },
+    { n: "Chicken Fried Rice", v: false, h: 120, f: 180 },
+    { n: "Egg Fried Rice", v: false, h: 100, f: 160 },
+    { n: "Chicken Shezwan Rice", v: false, h: 130, f: 180 },
+    { n: "Egg Shezwan Rice", v: false, h: 110, f: 160 },
+    { n: "Chicken Chilli Garlic Noodles", v: false, h: 130, f: 190 },
+    { n: "Egg Chilli Garlic Noodles", v: false, h: 110, f: 170 }
+  ]},
+  { id: "salad", title: "Salad & Papad", items: [
+    { n: "Papad Dry", v: true, p: 20 },
+    { n: "Papad Fry", v: true, p: 30 },
+    { n: "Raita (boondi)", v: true, p: 50 },
+    { n: "Onion Salad", v: true, p: 40 },
+    { n: "Mix Salad", v: true, p: 80 }
+  ]}
+];
+
+(function () {
+  var menuEl = document.getElementById("menu");
+  var chipsEl = document.getElementById("chips");
+  var toggle = document.getElementById("vegtoggle");
+  var vegOnly = false;
+  var active = "all";
+  var allChip = null;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function pv(label, val) {
+    var s = el("span", "pv");
+    if (label) s.appendChild(el("small", null, label));
+    s.appendChild(document.createTextNode("₹" + val));
+    return s;
+  }
+  function priceNode(d) {
+    var w = el("div", "prices");
+    if (d.ask) {
+      w.appendChild(el("span", "pv ask", "Ask us"));
+    } else if (d.h != null || d.f != null) {
+      if (d.h != null) w.appendChild(pv("Half", d.h));
+      if (d.f != null) w.appendChild(pv("Full", d.f));
+    } else {
+      w.appendChild(pv(null, d.p));
+    }
+    if (d.u) w.appendChild(el("span", "unit", d.u));
+    return w;
+  }
+
+  allChip = el("button", "chip", "All");
+  allChip.type = "button";
+  allChip.addEventListener("click", function () { selectSection("all"); });
+  chipsEl.appendChild(allChip);
+
+  MENU.forEach(function (sec, i) {
+    var s = el("section", sec.feature ? "feature" : null);
+    s.id = "sec-" + sec.id;
+    if (sec.eyebrow) s.appendChild(el("p", "eyebrow", sec.eyebrow));
+    var head = el("div", "sec-head");
+    head.appendChild(el("h2", null, sec.title));
+    var count = el("span", "count");
+    head.appendChild(count);
+    s.appendChild(head);
+    if (sec.note) s.appendChild(el("p", "sec-note", sec.note));
+    var ul = el("ul", "dishes");
+    sec.items.forEach(function (d) {
+      var li = el("li", "dish");
+      li.dataset.veg = d.v ? "1" : "0";
+      var mark = el("span", "mark" + (d.v ? " veg" : ""));
+      mark.setAttribute("role", "img");
+      mark.setAttribute("aria-label", d.v ? "Vegetarian" : "Non-vegetarian");
+      var body = el("div");
+      body.appendChild(el("h3", null, d.n));
+      if (d.d) body.appendChild(el("p", null, d.d));
+      if (d.t) body.appendChild(el("span", "tag", d.t));
+      li.appendChild(mark); li.appendChild(body); li.appendChild(priceNode(d));
+      ul.appendChild(li);
+    });
+    s.appendChild(ul);
+    menuEl.appendChild(s);
+
+    var chip = el("button", "chip", sec.title);
+    chip.type = "button";
+    chip.addEventListener("click", function () { selectSection(sec.id); });
+    chipsEl.appendChild(chip);
+    sec._el = s; sec._chip = chip; sec._count = count;
+  });
+
+  var emptyMsg = el("p", "empty", "No vegetarian dishes found. Turn off the filter to see everything.");
+  emptyMsg.hidden = true;
+  menuEl.appendChild(emptyMsg);
+
+  function applyFilter() {
+    var shown = 0;
+    MENU.forEach(function (sec) {
+      var n = 0;
+      sec._el.querySelectorAll(".dish").forEach(function (li) {
+        var hide = vegOnly && li.dataset.veg === "0";
+        li.hidden = hide;
+        if (!hide) n++;
+      });
+      sec._el.hidden = n === 0 || (active !== "all" && active !== sec.id);
+      sec._chip.hidden = n === 0;
+      sec._count.textContent = n + (n === 1 ? " dish" : " dishes");
+      shown += n;
+    });
+    if (active !== "all") {
+      var cs = MENU.filter(function (x) { return x.id === active; })[0];
+      if (cs && cs._chip.hidden) { active = "all"; applyFilter(); return; }
+    }
+    emptyMsg.hidden = shown !== 0;
+    updateChips();
+  }
+
+  function updateChips() {
+    var cur = allChip;
+    allChip.setAttribute("aria-current", active === "all" ? "true" : "false");
+    MENU.forEach(function (sec) {
+      var on = active === sec.id;
+      sec._chip.setAttribute("aria-current", on ? "true" : "false");
+      if (on) cur = sec._chip;
+    });
+    var left = cur.getBoundingClientRect().left - chipsEl.getBoundingClientRect().left + chipsEl.scrollLeft;
+    chipsEl.scrollTo({ left: left - chipsEl.clientWidth / 2 + cur.offsetWidth / 2 });
+  }
+
+  function selectSection(id) {
+    active = id;
+    applyFilter();
+    try {
+      window.scrollTo({ top: Math.max(0, menuEl.getBoundingClientRect().top + window.pageYOffset - 70) });
+    } catch (e) {}
+  }
+
+  toggle.addEventListener("click", function () {
+    vegOnly = !vegOnly;
+    toggle.setAttribute("aria-pressed", vegOnly ? "true" : "false");
+    applyFilter();
+  });
+  applyFilter();
+})();
+</script>
+</body>
+</html>
