@@ -212,6 +212,7 @@ footer .legend .mark { margin: 0; }
     <p class="tagline">Har niwale me pyar</p>
     <p class="sub">Bengali, North Indian and Chinese.</p>
     <div class="actions">
+      <a class="btn" href="menu/Dakar_Menu_Latest.pdf" download>Download PDF menu</a>
       <span class="open">Open 11:00 AM to 10:00 PM</span>
     </div>
   </div>
@@ -243,117 +244,661 @@ footer .legend .mark { margin: 0; }
 </footer>
 
 <script>
-/* ---- Edit the menu here. v: true = vegetarian. p = one price; h / f = half / full price; u = small note under the price; d = description; t = tag; ask: true = no price shown. feature: true = tinted panel, eyebrow = small label above the title. ---- */
+/* ---- Edit the menu here. v: true = vegetarian. p = one price; q / h / f = quarter / half / full price; u = small note under the price; d = description; t = tag; ask: true = no price shown. feature: true = tinted panel, eyebrow = small label above the title. ---- */
 var MENU = [
-  { id: "weekend", title: "Bengali Special", eyebrow: "Weekend special", feature: true, items: [
-    { n: "Malai Chingri", v: false, p: 300, d: "4 pieces of medium prawn." },
-    { n: "Doi Potol", v: true, p: 100 },
-    { n: "Aloo Posto", v: true, p: 150 },
-    { n: "Bengali Non-Veg Thali", v: false, p: 400, d: "Aloo bhaja, 1 piece fish, 2 pieces chicken kosha, dal, bhaat, mishti doi, chatni and roshogolla." },
-    { n: "Bengali Veg Thali", v: true, ask: true, d: "Aloo bhaja, aloo posto, doi potol, matar paneer, dal, bhaat, mishti doi, chatni and roshogolla." }
-  ]},
-  { id: "kolkata", title: "Kolkata Specials", eyebrow: "Special menu", feature: true, items: [
-    { n: "Bhetki Fish Paturi", v: false, p: 200, u: "per piece" },
-    { n: "Bhetki Fish Fry", v: false, p: 200, u: "per piece" },
-    { n: "Jumbo Chicken Lollipop", v: false, p: 120, u: "2 pieces" },
-    { n: "Chicken Cheese Bomb", v: false, p: 120, u: "4 pieces" },
-    { n: "Bhetki Fish Ball", v: false, p: 150, u: "4 pieces" },
-    { n: "Veg Cheese Bomb", v: true, p: 80, u: "4 pieces" },
-    { n: "Veg Cutlet", v: true, p: 100, u: "2 pieces" }
-  ]},
-  { id: "snacks", title: "Snacks", items: [
-    { n: "Bread Roll", v: true, p: 40 },
-    { n: "Finger Fries", v: true, p: 80 },
-    { n: "Pyaj Pakoda", v: true, p: 100 },
-    { n: "Paneer Pakoda", v: true, p: 120 },
-    { n: "Chicken Cutlet", v: false, p: 90, u: "1 piece" },
-    { n: "Fish Cutlet", v: false, p: 100, u: "1 piece" },
-    { n: "Fish Finger", v: false, p: 160, u: "8 pieces" },
-    { n: "Fish Fry", v: false, p: 120, u: "1 piece" },
-    { n: "Keema Egg Devil", v: false, p: 50, u: "1 piece" }
-  ]},
-  { id: "combos", title: "Combos", items: [
-    { n: "Chilli Paneer + Fried Rice", v: true, p: 200 },
-    { n: "Radha Ballabhi + Aloo Dum", v: true, p: 100 },
-    { n: "Matar Kachuri + Aloo Dum", v: true, p: 100 },
-    { n: "Paneer Bhurji + Paratha", v: true, p: 140, u: "2 pieces paratha" },
-    { n: "Chicken Curry + Roti", v: false, p: 200, u: "4 pieces roti" },
-    { n: "Chicken Curry + Jeera Rice", v: false, p: 200 },
-    { n: "Chilli Chicken + Paratha", v: false, p: 180, u: "5 pieces chicken, 2 pieces paratha" },
-    { n: "Chilli Chicken + Fried Rice", v: false, p: 200, u: "5 pieces chicken" },
-    { n: "Kadhai Chicken + Roti", v: false, p: 240, u: "2 pieces chicken, 4 pieces roti" },
-    { n: "Fish Curry + Steamed Rice", v: false, p: 200, u: "2 pieces fish" },
-    { n: "Sarso Fish Jhal + Steamed Rice", v: false, p: 200, u: "2 pieces fish" },
-    { n: "Fish Chilli + Fried Rice", v: false, p: 200, u: "5 pieces fish" },
-    { n: "Egg Burji + Paratha", v: false, p: 120, u: "2 pieces paratha" }
-  ]},
-  { id: "thali", title: "Thali", items: [
-    { n: "Veg Thali", v: true, p: 120, d: "Half rice, half dal fry, 4 roti and seasonal sabji." },
-    { n: "Egg Thali", v: false, p: 140, d: "Half rice, egg curry (2 pieces) and 4 roti." },
-    { n: "Chicken Thali", v: false, p: 160, d: "Half rice, chicken curry (2 pieces) and 4 roti." },
-    { n: "Fish Thali", v: false, p: 200, d: "Half rice, fish curry or sarso jhal (2 pieces) and 4 roti." }
-  ]},
-  { id: "mains", title: "Main Course", note: "Half and full portions.", items: [
-    { n: "Arhar Dal", v: true, h: 80, f: 140 },
-    { n: "Dal Tadka", v: true, h: 100, f: 160 },
-    { n: "Aloo Jeera", v: true, h: 90, f: 140 },
-    { n: "Mix Veg", v: true, h: 110, f: 160 },
-    { n: "Seasonal Vegetable", v: true, h: 90, f: 140 },
-    { n: "Matar Paneer", v: true, h: 140, f: 220 },
-    { n: "Kadhai Paneer", v: true, h: 180, f: 300 },
-    { n: "Paneer Butter Masala", v: true, h: 190, f: 320 },
-    { n: "Paneer Bhurji", v: true, h: 110, f: 200 },
-    { n: "Egg Curry", v: false, p: 100 },
-    { n: "Chicken Curry", v: false, h: 150, f: 240 },
-    { n: "Mutton Keema Kaleji", v: false, h: 200, f: 340 },
-    { n: "Butter Chicken", v: false, h: 170, f: 280 },
-    { n: "Kadhai Chicken", v: false, h: 160, f: 270 },
-    { n: "Fish Curry", v: false, p: 150, u: "2 pieces" },
-    { n: "Sarso Fish Jhal", v: false, p: 150, u: "2 pieces" }
-  ]},
-  { id: "breads", title: "Breads & Rice", note: "Rice in half and full portions.", items: [
-    { n: "Paratha", v: true, p: 20 },
-    { n: "Rumali Roti", v: true, p: 15 },
-    { n: "Tawa Roti", v: true, p: 10 },
-    { n: "Butter Roti", v: true, p: 15 },
-    { n: "Tandoori Roti", v: true, p: 15 },
-    { n: "Tandoori Butter Roti", v: true, p: 20 },
-    { n: "Jeera Rice", v: true, h: 100, f: 150 },
-    { n: "Steamed Rice", v: true, h: 90, f: 140 },
-    { n: "Veg Fried Rice", v: true, h: 100, f: 150 }
-  ]},
-  { id: "chinese", title: "Chinese", note: "Half and full portions.", items: [
-    { n: "Paneer Chilli Dry", v: true, h: 120, f: 180 },
-    { n: "Paneer Chilli Gravy", v: true, h: 130, f: 200 },
-    { n: "Veg Manchurian Dry", v: true, h: 100, f: 140 },
-    { n: "Veg Manchurian Gravy", v: true, h: 110, f: 150 },
-    { n: "Chilli Potato", v: true, p: 150 },
-    { n: "Honey Chilli Potato", v: true, p: 170 },
-    { n: "Crispy Corn", v: true, p: 160 },
-    { n: "Chicken Chilli Dry", v: false, h: 100, f: 180 },
-    { n: "Chicken Chilli Gravy", v: false, h: 120, f: 200 },
-    { n: "Fish Chilli Dry", v: false, h: 140, f: 220 },
-    { n: "Fish Chilli Gravy", v: false, h: 100, f: 140 }
-  ]},
-  { id: "noodles", title: "Rice & Noodles", note: "Half and full portions.", items: [
-    { n: "Veg Fried Rice", v: true, h: 90, f: 160 },
-    { n: "Veg Shezwan Rice", v: true, h: 100, f: 170 },
-    { n: "Veg Noodles", v: true, h: 100, f: 160 },
-    { n: "Veg Chilli Garlic Noodles", v: true, h: 120, f: 180 },
-    { n: "Chicken Fried Rice", v: false, h: 120, f: 180 },
-    { n: "Egg Fried Rice", v: false, h: 100, f: 160 },
-    { n: "Chicken Shezwan Rice", v: false, h: 130, f: 180 },
-    { n: "Egg Shezwan Rice", v: false, h: 110, f: 160 },
-    { n: "Chicken Chilli Garlic Noodles", v: false, h: 130, f: 190 },
-    { n: "Egg Chilli Garlic Noodles", v: false, h: 110, f: 170 }
-  ]},
-  { id: "salad", title: "Salad & Papad", items: [
-    { n: "Papad Dry", v: true, p: 20 },
-    { n: "Papad Fry", v: true, p: 30 },
-    { n: "Raita (boondi)", v: true, p: 50 },
-    { n: "Onion Salad", v: true, p: 40 },
-    { n: "Mix Salad", v: true, p: 80 }
-  ]}
+  {
+    "id": "weekend",
+    "title": "Bengali Special",
+    "eyebrow": "Weekend special",
+    "feature": true,
+    "items": [
+      {
+        "n": "Malai Chingri",
+        "v": false,
+        "p": 300,
+        "d": "4 pieces of medium-sized prawn in a creamy coconut gravy."
+      },
+      {
+        "n": "Doi Potol",
+        "v": true,
+        "p": 100,
+        "d": "Pointed gourd cooked in a light yoghurt gravy."
+      },
+      {
+        "n": "Aloo Posto",
+        "v": true,
+        "p": 150,
+        "d": "Potatoes in a poppy-seed paste."
+      },
+      {
+        "n": "Bengali Non-Veg Thali",
+        "v": false,
+        "p": 400,
+        "d": "Aloo bhaja, 1 piece fish, 2 pieces chicken kosha, dal, bhaat, mishti doi, chatni and roshogolla."
+      },
+      {
+        "n": "Bengali Veg Thali",
+        "v": true,
+        "p": 350,
+        "d": "Aloo bhaja, aloo posto, doi potol, matar paneer, dal, bhaat, mishti doi, chatni and roshogolla."
+      }
+    ]
+  },
+  {
+    "id": "kolkata",
+    "title": "Kolkata's Delight",
+    "eyebrow": "In Mini Kolkata (Varanasi)",
+    "feature": true,
+    "items": [
+      {
+        "n": "Bhetki Fish Paturi",
+        "v": false,
+        "p": 200,
+        "u": "per piece"
+      },
+      {
+        "n": "Bhetki Fish Fry",
+        "v": false,
+        "p": 200,
+        "u": "per piece"
+      },
+      {
+        "n": "Chicken Lollipop",
+        "v": false,
+        "p": 120,
+        "u": "2 pieces"
+      },
+      {
+        "n": "Bhetki Fish Ball",
+        "v": false,
+        "p": 150,
+        "u": "4 pieces"
+      },
+      {
+        "n": "Veg Cutlet",
+        "v": true,
+        "p": 70,
+        "u": "2 pieces"
+      }
+    ]
+  },
+  {
+    "id": "starters",
+    "title": "Starters",
+    "items": [
+      {
+        "n": "Pyaj Pakora",
+        "v": true,
+        "p": 100,
+        "d": "Crisp onion fritters in a gram-flour batter"
+      },
+      {
+        "n": "Paneer Pakora",
+        "v": true,
+        "p": 150,
+        "d": "Paneer cubes in a spiced besan coating"
+      },
+      {
+        "n": "Finger Fries",
+        "v": true,
+        "p": 100,
+        "d": "Golden, crisp potato fries"
+      },
+      {
+        "n": "Chilli Paneer Dry",
+        "v": true,
+        "p": 230,
+        "u": "8 pieces",
+        "d": "Paneer tossed with capsicum in chilli sauce"
+      },
+      {
+        "n": "Chilli Paneer Gravy",
+        "v": true,
+        "p": 240,
+        "u": "8 pieces",
+        "d": "Paneer in a spicy Indo-Chinese gravy"
+      },
+      {
+        "n": "Veg Manchurian Dry",
+        "v": true,
+        "p": 180,
+        "d": "Crisp veg balls in a tangy garlic glaze"
+      },
+      {
+        "n": "Veg Manchurian Gravy",
+        "v": true,
+        "p": 220,
+        "d": "Veg balls simmered in a soy-garlic gravy"
+      },
+      {
+        "n": "Chilli Potato",
+        "v": true,
+        "p": 170,
+        "d": "Crisp potato tossed in spicy chilli sauce"
+      },
+      {
+        "n": "Honey Chilli Potato",
+        "v": true,
+        "p": 190,
+        "d": "Crispy potato in a sweet and spicy glaze"
+      },
+      {
+        "n": "Fish Cutlet",
+        "v": false,
+        "p": 120,
+        "u": "2 pieces",
+        "d": "Crumb-fried Bengali fish cutlets"
+      },
+      {
+        "n": "Fish Fingers",
+        "v": false,
+        "p": 200,
+        "u": "8 pieces",
+        "d": "Crisp-fried fish fingers"
+      },
+      {
+        "n": "Fish Fry",
+        "v": false,
+        "p": 150,
+        "d": "Marinated fish, shallow fried"
+      },
+      {
+        "n": "Chicken Cutlet",
+        "v": false,
+        "p": 120,
+        "u": "2 pieces",
+        "d": "Crumb-fried spiced chicken cutlets"
+      },
+      {
+        "n": "Chilli Chicken Dry",
+        "v": false,
+        "p": 240,
+        "u": "8 pieces",
+        "d": "Chicken tossed with capsicum in chilli sauce"
+      },
+      {
+        "n": "Chilli Chicken Gravy",
+        "v": false,
+        "p": 260,
+        "u": "8 pieces",
+        "d": "Chicken in a spicy Indo-Chinese gravy"
+      },
+      {
+        "n": "Fish Chilli Dry",
+        "v": false,
+        "p": 240,
+        "d": "Crisp fish tossed in spicy chilli sauce"
+      },
+      {
+        "n": "Fish Chilli Gravy",
+        "v": false,
+        "p": 260,
+        "d": "Fish in a spicy chilli-garlic gravy"
+      }
+    ]
+  },
+  {
+    "id": "mains",
+    "title": "Main Course",
+    "items": [
+      {
+        "n": "Dal Fry",
+        "v": true,
+        "h": 120,
+        "f": 200,
+        "d": "Hearty arhar dal with a light tempering"
+      },
+      {
+        "n": "Dal Tadka",
+        "v": true,
+        "h": 140,
+        "f": 220,
+        "d": "Dal finished with a ghee, garlic and chilli tadka"
+      },
+      {
+        "n": "Aloo Jeera",
+        "v": true,
+        "h": 100,
+        "f": 160,
+        "d": "Potatoes sauteed with cumin"
+      },
+      {
+        "n": "Mix Veg",
+        "v": true,
+        "h": 140,
+        "f": 220,
+        "d": "Vegetables in a home-style gravy"
+      },
+      {
+        "n": "Seasonal Vegetable",
+        "v": true,
+        "h": 140,
+        "f": 200,
+        "d": "Fresh seasonal vegetables, lightly spiced"
+      },
+      {
+        "n": "Kadhai Paneer",
+        "v": true,
+        "h": 200,
+        "f": 340,
+        "u": "Half 4 pcs, Full 8 pcs",
+        "d": "Paneer with capsicum in kadhai masala"
+      },
+      {
+        "n": "Matar Paneer",
+        "v": true,
+        "h": 160,
+        "f": 240,
+        "u": "Half 4 pcs, Full 8 pcs",
+        "d": "Paneer and green peas in a tomato gravy"
+      },
+      {
+        "n": "Paneer Butter Masala",
+        "v": true,
+        "h": 220,
+        "f": 350,
+        "d": "Paneer in a rich, creamy tomato-butter gravy"
+      },
+      {
+        "n": "Paneer Bhurji",
+        "v": true,
+        "h": 150,
+        "f": 250,
+        "d": "Scrambled paneer with onion and tomato"
+      },
+      {
+        "n": "Fish Curry",
+        "v": false,
+        "p": 200,
+        "d": "Bengali-style fish curry"
+      },
+      {
+        "n": "Sarso Fish Jhal",
+        "v": false,
+        "p": 200,
+        "d": "Fish in a pungent mustard gravy"
+      },
+      {
+        "n": "Butter Chicken",
+        "v": false,
+        "h": 200,
+        "f": 320,
+        "d": "Chicken in a creamy tomato-butter gravy"
+      },
+      {
+        "n": "Kadhai Chicken",
+        "v": false,
+        "h": 200,
+        "f": 320,
+        "d": "Chicken with capsicum and kadhai masala"
+      },
+      {
+        "n": "Chicken Kosha",
+        "v": false,
+        "h": 200,
+        "f": 320,
+        "d": "Slow-cooked Bengali chicken, rich and spicy"
+      },
+      {
+        "n": "Chicken Curry",
+        "v": false,
+        "h": 180,
+        "f": 280,
+        "d": "Home-style chicken curry"
+      },
+      {
+        "n": "Mutton Keema Kaleji",
+        "v": false,
+        "h": 230,
+        "f": 380,
+        "d": "Minced mutton and liver, richly spiced"
+      },
+      {
+        "n": "Egg Curry",
+        "v": false,
+        "h": 120,
+        "f": 220,
+        "u": "Half 2 eggs, Full 4 eggs",
+        "d": "Eggs simmered in a spiced onion gravy"
+      }
+    ],
+    "note": "Half and full portions."
+  },
+  {
+    "id": "biryani",
+    "title": "Biryani",
+    "items": [
+      {
+        "n": "Kolkata Style Chicken Biryani",
+        "v": false,
+        "h": 220,
+        "f": 400,
+        "d": "Fragrant, mildly spiced Kolkata-style biryani"
+      },
+      {
+        "n": "Kolkata Style Egg Biryani",
+        "v": false,
+        "p": 220,
+        "d": "Kolkata-style biryani with boiled egg"
+      }
+    ]
+  },
+  {
+    "id": "noodles",
+    "title": "Indo-Chinese Rice & Noodles",
+    "items": [
+      {
+        "n": "Veg Fried Rice",
+        "v": true,
+        "h": 140,
+        "f": 200,
+        "d": "Wok-tossed rice with mixed vegetables"
+      },
+      {
+        "n": "Veg Schezwan Rice",
+        "v": true,
+        "h": 140,
+        "f": 200,
+        "d": "Fiery fried rice in Schezwan sauce"
+      },
+      {
+        "n": "Veg Noodles",
+        "v": true,
+        "h": 120,
+        "f": 180,
+        "d": "Stir-fried noodles with fresh vegetables"
+      },
+      {
+        "n": "Veg Chilli Garlic Noodles",
+        "v": true,
+        "h": 160,
+        "f": 240,
+        "d": "Noodles tossed with garlic and red chilli"
+      },
+      {
+        "n": "Chicken Fried Rice",
+        "v": false,
+        "h": 150,
+        "f": 220,
+        "d": "Wok-tossed rice with chicken and vegetables"
+      },
+      {
+        "n": "Chicken Schezwan Rice",
+        "v": false,
+        "h": 160,
+        "f": 240,
+        "d": "Spicy Schezwan fried rice with chicken"
+      },
+      {
+        "n": "Chicken Chilli Garlic Noodles",
+        "v": false,
+        "h": 150,
+        "f": 220,
+        "d": "Noodles with chicken, garlic and chilli"
+      },
+      {
+        "n": "Egg Fried Rice",
+        "v": false,
+        "h": 120,
+        "f": 180,
+        "d": "Wok-tossed rice with egg and vegetables"
+      },
+      {
+        "n": "Egg Schezwan Rice",
+        "v": false,
+        "h": 120,
+        "f": 180,
+        "d": "Spicy Schezwan fried rice with egg"
+      },
+      {
+        "n": "Egg Chilli Garlic Noodles",
+        "v": false,
+        "h": 130,
+        "f": 200,
+        "d": "Noodles with egg, garlic and chilli"
+      }
+    ],
+    "note": "Half and full portions."
+  },
+  {
+    "id": "thali",
+    "title": "Thali",
+    "items": [
+      {
+        "n": "Veg Thali",
+        "v": true,
+        "p": 160,
+        "d": "Rice + 2 Tandoori Roti + Paneer Sabzi + Dal"
+      },
+      {
+        "n": "Egg Thali",
+        "v": false,
+        "p": 160,
+        "d": "Rice + Egg Curry (2 pc) + 2 Tandoori Roti"
+      },
+      {
+        "n": "Chicken Thali",
+        "v": false,
+        "p": 200,
+        "d": "Rice + Chicken Curry (2 pc) + 2 Tandoori Roti"
+      },
+      {
+        "n": "Fish Thali",
+        "v": false,
+        "p": 240,
+        "d": "Rice + Fish Curry (2 pc) + 2 Tandoori Roti"
+      }
+    ]
+  },
+  {
+    "id": "combos",
+    "title": "Combos",
+    "items": [
+      {
+        "n": "Chilli Paneer + Fried Rice Combo",
+        "v": true,
+        "p": 240,
+        "d": "Chilli paneer served with fried rice"
+      },
+      {
+        "n": "Matar Kachori + Aloo Dum",
+        "v": true,
+        "p": 140,
+        "d": "Crisp matar kachori with spiced aloo dum"
+      },
+      {
+        "n": "Paneer Bhurji + Paratha",
+        "v": true,
+        "p": 180,
+        "d": "Scrambled paneer served with paratha"
+      },
+      {
+        "n": "Radha Ballavi with Aloo Dum Combo",
+        "v": true,
+        "p": 140,
+        "d": "Bengali stuffed puri with aloo dum"
+      },
+      {
+        "n": "Kadhai Chicken + 2 Tandoori Roti",
+        "v": false,
+        "p": 260,
+        "d": "Kadhai chicken served with two rotis"
+      },
+      {
+        "n": "Chicken Curry + Jeera rice Combo",
+        "v": false,
+        "p": 240,
+        "d": "Chicken curry with jeera rice"
+      },
+      {
+        "n": "Chicken Curry + Tandoori Roti Combo",
+        "v": false,
+        "p": 240,
+        "u": "2 pieces roti",
+        "d": "Chicken curry with two tandoori rotis"
+      },
+      {
+        "n": "Chilli Chicken with Paratha Combo",
+        "v": false,
+        "p": 240,
+        "d": "Chilli chicken served with paratha"
+      },
+      {
+        "n": "Chilli Chicken with Fried Rice Combo",
+        "v": false,
+        "p": 240,
+        "d": "Chilli chicken served with fried rice"
+      },
+      {
+        "n": "Fish Chilli + Fried Rice",
+        "v": false,
+        "p": 240,
+        "d": "Fish chilli served with fried rice"
+      },
+      {
+        "n": "Fish Curry + Steamed Rice Combo",
+        "v": false,
+        "p": 250,
+        "d": "Fish curry served with steamed rice"
+      },
+      {
+        "n": "Fish Jhal Combo",
+        "v": false,
+        "p": 250,
+        "d": "Bengali fish jhal served as a meal"
+      },
+      {
+        "n": "Egg Bhurji + Paratha",
+        "v": false,
+        "p": 160,
+        "d": "Spiced scrambled eggs with paratha"
+      }
+    ]
+  },
+  {
+    "id": "breads",
+    "title": "Breads",
+    "items": [
+      {
+        "n": "Tandoori Roti",
+        "v": true,
+        "p": 25,
+        "d": "Whole-wheat bread baked in the tandoor"
+      },
+      {
+        "n": "Butter Tandoori Roti",
+        "v": true,
+        "p": 30,
+        "d": "Tandoori roti brushed with butter"
+      },
+      {
+        "n": "Naan",
+        "v": true,
+        "p": 60,
+        "d": "Soft leavened bread from the tandoor"
+      },
+      {
+        "n": "Butter Naan",
+        "v": true,
+        "p": 70,
+        "d": "Soft naan brushed with butter"
+      },
+      {
+        "n": "Butter Garlic Naan",
+        "v": true,
+        "p": 80,
+        "d": "Naan with garlic and butter"
+      },
+      {
+        "n": "Paratha",
+        "v": true,
+        "p": 30,
+        "d": "Layered, pan-fried whole-wheat bread"
+      },
+      {
+        "n": "Laccha Paratha",
+        "v": true,
+        "p": 50,
+        "d": "Flaky, many-layered paratha"
+      },
+      {
+        "n": "Butter Laccha Paratha",
+        "v": true,
+        "p": 60,
+        "d": "Flaky laccha paratha with butter"
+      },
+      {
+        "n": "Tandoori Aloo Paratha",
+        "v": true,
+        "p": 80,
+        "d": "Tandoor-baked, stuffed with spiced potato"
+      },
+      {
+        "n": "Butter Tandoori Aloo Paratha",
+        "v": true,
+        "p": 90,
+        "d": "Aloo paratha finished with butter"
+      }
+    ]
+  },
+  {
+    "id": "rice",
+    "title": "Rice",
+    "items": [
+      {
+        "n": "Jeera Rice",
+        "v": true,
+        "h": 120,
+        "f": 200,
+        "d": "Basmati rice tempered with cumin"
+      },
+      {
+        "n": "Steamed Rice",
+        "v": true,
+        "q": 80,
+        "h": 120,
+        "f": 180,
+        "d": "Plain steamed rice."
+      }
+    ],
+    "note": "Plain rice in quarter, half and full portions."
+  },
+  {
+    "id": "salad",
+    "title": "Salad & Papad",
+    "items": [
+      {
+        "n": "Papad (Dry)",
+        "v": true,
+        "p": 20,
+        "d": "Roasted crisp lentil wafer"
+      },
+      {
+        "n": "Papad (Fried)",
+        "v": true,
+        "p": 30,
+        "d": "Deep-fried crisp lentil wafer"
+      },
+      {
+        "n": "Raita (Boondi)",
+        "v": true,
+        "p": 50,
+        "d": "Chilled curd with crisp boondi"
+      },
+      {
+        "n": "Onion Salad",
+        "v": true,
+        "p": 40,
+        "d": "Sliced onion with lemon and green chilli"
+      },
+      {
+        "n": "Mix Salad",
+        "v": true,
+        "p": 80,
+        "d": "Cucumber, tomato and onion, freshly cut"
+      }
+    ]
+  }
 ];
 
 (function () {
@@ -380,7 +925,8 @@ var MENU = [
     var w = el("div", "prices");
     if (d.ask) {
       w.appendChild(el("span", "pv ask", "Ask us"));
-    } else if (d.h != null || d.f != null) {
+    } else if (d.q != null || d.h != null || d.f != null) {
+      if (d.q != null) w.appendChild(pv("Qtr", d.q));
       if (d.h != null) w.appendChild(pv("Half", d.h));
       if (d.f != null) w.appendChild(pv("Full", d.f));
     } else {
