@@ -96,7 +96,7 @@ footer.f{text-align:center;color:var(--mute);padding:0 16px 40px;font-size:.95re
 <h1>DAKAR</h1>
 <p class="tag">Har niwale me pyar</p>
 <p class="cui">Bengali, North Indian and Chinese.</p>
-<a class="btn" id="dl" href="Dakar_Menu_Blue_final.pdf" download="Dakar_Menu.pdf">Download PDF menu</a><br>
+<a class="btn" id="dl" href="Dakar_Menu.pdf" download="Dakar_Menu.pdf">Download PDF menu</a><br>
 <span class="open"><i></i>Open 11:00 AM to 10:00 PM</span>
 </div></div>
 <div class="scallop" aria-hidden="true"></div>
@@ -175,15 +175,6 @@ $('#fAll').onclick=function(){vegOnly=false;apply()};
 $('#fVeg').onclick=function(){vegOnly=!vegOnly;apply()};
 // highlight current category in the list
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){$$('.sheet a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('data-go')===en.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});$$('.cat').forEach(function(c){io.observe(c)})}
-// PDF download with a friendly fallback
-var dl=$('#dl');
-dl.addEventListener('click',function(e){
- if(!window.fetch||location.protocol==='file:')return;
- e.preventDefault();var u=dl.getAttribute('href');
- fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){
-  if(!r.ok)throw 0;var a=document.createElement('a');a.href=u;a.download='Dakar_Menu.pdf';document.body.appendChild(a);a.click();a.remove();
- }).catch(function(){var t=$('#toast');t.textContent='The PDF is not available right now. Please call 9119952533.';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},4500)});
-});
 })();
 </script>
 </body>
