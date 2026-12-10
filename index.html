@@ -2,1031 +2,188 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Dakar Menu</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dakar Menu · Lanka, Varanasi</title>
+<meta name="description" content="Dakar, Lanka Varanasi. Bengali, North Indian and Chinese. Full menu with prices.">
+<meta name="theme-color" content="#120d08">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-/* Layout: deep brown masthead with a mustard diamond lattice and glow, scalloped mustard edge, sticky mustard-active category rail, specials in tinted panels, plain hairline lists below, brown footer with the contact number, floating Order button. Colours come from the printed menu: mustard yellow on chocolate brown. */
-:root {
-  --bg: #F6F3EC;
-  --surface: #ECE6DA;
-  --fg: #2B1915;
-  --muted: #6A5A55;
-  --line: #DED5C7;
-  --accent: #8E2B1F;       /* chilli red, used for eyebrows */
-  --gold: #E5AE1C;         /* mustard from the printed menu */
-  --on-gold: #2B1915;
-  --ink: #38201B;          /* masthead and footer, dark in both themes */
-  --ink-fg: #F6F1EA;
-  --ink-muted: #CDB9AF;
-  --veg: #1F7A45;
-  --nonveg: #B3261E;
-  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1A1210; --surface: #261A17; --fg: #F0E8E2; --muted: #B5A39C; --line: #3B2C28;
-    --accent: #EDB82B; --ink: #120B0A; --veg: #4CC37E; --nonveg: #F0675F; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #1A1210; --surface: #261A17; --fg: #F0E8E2; --muted: #B5A39C; --line: #3B2C28;
-  --accent: #EDB82B; --ink: #120B0A; --veg: #4CC37E; --nonveg: #F0675F; color-scheme: dark;
-}
-
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--fg);
-  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
-  -webkit-text-size-adjust: 100%;
-}
-body::before {
-  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
-  z-index: 10; background: var(--ink);
-}
-.gutter {
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.inner { max-width: 640px; margin: 0 auto; }
-
-/* Masthead */
-.mast {
-  color: var(--ink-fg);
-  background:
-    radial-gradient(90% 75% at 100% 0%, rgba(229,174,28,.26), transparent 62%),
-    repeating-linear-gradient(45deg, rgba(229,174,28,.09) 0 1px, transparent 1px 26px),
-    repeating-linear-gradient(-45deg, rgba(229,174,28,.09) 0 1px, transparent 1px 26px),
-    var(--ink);
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-  padding-top: calc(env(safe-area-inset-top, 0px) + 36px);
-  padding-bottom: 34px;
-}
-.mast .kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; font-weight: 600; }
-.mast h1 {
-  font-family: var(--font-display); font-weight: 800; font-size: clamp(4rem, 22vw, 6.6rem);
-  line-height: .85; letter-spacing: -.035em; margin: 0; text-transform: uppercase;
-}
-.mast .tagline { margin: 14px 0 0; font-style: italic; font-size: 1.15rem; color: var(--gold); }
-.mast .sub { margin: 6px 0 0; color: var(--ink-muted); }
-.mast .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
-.btn {
-  display: inline-block; background: var(--gold); color: var(--on-gold); font-weight: 600; text-decoration: none;
-  border-radius: 999px; padding: 11px 20px; font-size: 15px;
-}
-.btn:focus-visible { outline: 2px solid var(--ink-fg); outline-offset: 3px; }
-.open {
-  display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-fg);
-  border: 1px solid rgba(246,241,234,.28); border-radius: 999px; padding: 9px 14px;
-}
-.open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
-.zig {
-  height: 10px; background-color: var(--gold);
-  background-image: radial-gradient(circle at 10px 0, var(--ink) 9px, transparent 10px);
-  background-size: 20px 10px; background-repeat: repeat-x;
-}
-
-/* Sticky rail */
-.rail {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-  background: var(--bg); border-bottom: 1px solid var(--line);
-}
-.rail .inner { display: flex; align-items: center; gap: 10px; padding-block: 10px; }
-.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1; }
-.chips::-webkit-scrollbar { display: none; }
-.chip {
-  flex: none; font: inherit; font-weight: 500; font-size: 14px; color: var(--fg);
-  background: transparent; border: 1px solid var(--line); border-radius: 999px;
-  padding: 7px 14px; cursor: pointer; white-space: nowrap;
-}
-.chip[hidden] { display: none; }
-.chip[aria-current="true"] { background: var(--gold); color: var(--on-gold); border-color: var(--gold); font-weight: 600; }
-.vegtoggle {
-  flex: none; display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 14px; font-weight: 500;
-  color: var(--fg); background: transparent; border: 1px solid var(--line); border-radius: 999px;
-  padding: 6px 12px 6px 8px; cursor: pointer;
-}
-.vegtoggle[aria-pressed="true"] { border-color: var(--veg); background: color-mix(in srgb, var(--veg) 16%, transparent); }
-.chip:focus-visible, .vegtoggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-/* Sections */
-main { padding-block: 4px 24px; }
-section { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 64px); padding-top: 30px; }
-section[hidden] { display: none; }
-.eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
-.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
-.sec-head h2 {
-  font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1.05; letter-spacing: -.02em; margin: 0;
-  text-wrap: balance;
-}
-.sec-head h2::after { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--gold); margin-top: 8px; }
-.sec-head .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-bottom: 2px; }
-.sec-note { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
-
-/* Specials sit in a tinted panel */
-section.feature {
-  margin-top: 26px; padding: 18px 16px 6px; border-radius: 18px;
-  background: color-mix(in srgb, var(--gold) 15%, var(--bg));
-  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--bg));
-  --line: color-mix(in srgb, var(--gold) 38%, var(--bg));
-}
-section.feature + section.feature { margin-top: 16px; }
-
-ul.dishes { list-style: none; margin: 0; padding: 0; }
-.dish {
-  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px;
-  padding-block: 14px; border-bottom: 1px solid var(--line);
-}
-.dish:last-child { border-bottom: 0; }
-.dish[hidden] { display: none; }
-.dish h3 { margin: 0; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
-.dish p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; max-width: 46ch; }
-.tag {
-  display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em;
-  text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 1px 6px;
-}
-
-/* Prices: soft mustard pills, half and full stacked */
-.prices {
-  display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
-  font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right;
-}
-.pv {
-  font-weight: 600; background: color-mix(in srgb, var(--gold) 26%, transparent);
-  border-radius: 999px; padding: 2px 11px;
-}
-.pv small {
-  font-size: 10.5px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); margin-right: 7px;
-}
-.pv.ask { background: transparent; border: 1px dashed var(--line); font-weight: 500; font-size: 14px; color: var(--muted); }
-.unit { font-size: 12px; color: var(--muted); padding-right: 4px; }
-
-/* Veg / non-veg mark (India food-labelling convention) */
-.mark {
-  width: 16px; height: 16px; margin-top: 3px; border: 1.5px solid var(--nonveg); border-radius: 3px;
-  display: grid; place-items: center;
-}
-.mark::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--nonveg); }
-.mark.veg { border-color: var(--veg); }
-.mark.veg::after { background: var(--veg); }
-.vegtoggle .mark { margin: 0; }
-
-.empty { color: var(--muted); padding: 32px 0; text-align: center; }
-
-/* Footer */
-footer {
-  background: var(--ink); color: var(--ink-muted); font-size: 14px;
-  padding-top: 30px; padding-bottom: 36px;
-}
-footer h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--ink-fg); margin: 0 0 4px; letter-spacing: -.01em; }
-footer p { margin: 0 0 8px; }
-footer .contact {
-  display: block; font-family: var(--font-display); font-weight: 700; font-size: 2rem; letter-spacing: .01em;
-  color: var(--gold); font-variant-numeric: tabular-nums; user-select: all; margin: 4px 0 10px;
-}
-footer .legend { display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: center; margin-top: 16px; font-size: 13px; }
-footer .legend span { display: inline-flex; align-items: center; gap: 6px; }
-footer .legend .mark { margin: 0; }
-
-/* Floating order button */
-.fab {
-  position: fixed; z-index: 6;
-  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-  background: var(--gold); color: var(--on-gold); font-weight: 600; font-size: 15px; text-decoration: none;
-  border-radius: 999px; padding: 12px 20px; box-shadow: 0 6px 18px rgba(0,0,0,.3);
-}
-.fab:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:root{--bg:#120d08;--card:#241a10;--card2:#2f2213;--line:#3a2c19;--gold:#e5ac1a;--gold2:#f2c85b;--ink:#f6f1e8;--mute:#b9ab94;--veg:#3fbf7f;--non:#ee6a5b;--pill:#4a3510}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.5}
+a{color:inherit}
+.hero{position:relative;padding:44px 22px 70px;background:
+ linear-gradient(135deg,transparent 0 49.6%,rgba(229,172,26,.08) 49.7% 50.3%,transparent 50.4%) 0 0/34px 34px,
+ linear-gradient(45deg,transparent 0 49.6%,rgba(229,172,26,.08) 49.7% 50.3%,transparent 50.4%) 0 0/34px 34px,
+ radial-gradient(ellipse at 100% 0,rgba(229,172,26,.28),transparent 55%),var(--bg)}
+.wrap{max-width:860px;margin:0 auto}
+.kick{font-weight:700;letter-spacing:.3em;color:var(--gold);font-size:.95rem}
+.hero h1{font-family:'Archivo Black','DM Sans',sans-serif;font-size:clamp(4rem,19vw,8.2rem);line-height:.95;letter-spacing:-.03em;margin:10px 0 18px;color:#f5f1ea}
+.tag{font-style:italic;color:var(--gold);font-size:1.5rem;font-weight:500}
+.cui{font-size:1.2rem;color:#e8e0d2;margin:12px 0 26px}
+.btn{display:inline-block;background:var(--gold);color:#1b1206;text-decoration:none;font-weight:700;font-size:1.1rem;padding:15px 30px;border-radius:99px;border:0;cursor:pointer;font-family:inherit}
+.btn:active{transform:scale(.98)}
+.open{display:inline-flex;align-items:center;gap:12px;margin-top:20px;border:1px solid #4b3d2a;border-radius:99px;padding:11px 22px;font-size:1.05rem}
+.open i{width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.scallop{height:16px;background:radial-gradient(circle at 12px 0,var(--bg) 11px,var(--gold) 12px) 0 0/24px 16px repeat-x;margin-top:-16px;position:relative}
+.bar-f{position:sticky;top:0;z-index:20;background:rgba(18,13,8,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-f .wrap{display:flex;gap:10px;align-items:center;padding:12px 18px;overflow-x:auto}
+.chip{flex:none;border:1px solid #4a3d2a;background:transparent;color:var(--ink);font:500 1rem 'DM Sans',sans-serif;border-radius:99px;padding:10px 20px;cursor:pointer;display:inline-flex;gap:10px;align-items:center}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1206;font-weight:700}
+.chip .dot{width:22px;height:22px;border-radius:5px}
+.total{margin-left:auto;color:var(--mute);font-size:.95rem;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:26px 16px 160px}
+.cat{background:var(--card);border:1px solid #5a4318;border-radius:30px;padding:26px 22px 8px;margin-bottom:24px;scroll-margin-top:76px}
+.cat header{margin-bottom:6px}
+.eb{font-weight:700;letter-spacing:.24em;color:var(--gold);font-size:.9rem}
+.th{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:4px}
+.th h2{font-family:'Archivo Black','DM Sans',sans-serif;font-weight:400;font-size:clamp(1.7rem,6.5vw,2.5rem);line-height:1.1;letter-spacing:-.02em}
+.cnt{color:var(--mute);white-space:nowrap;padding-bottom:4px}
+.sub{color:var(--mute);font-style:italic;margin-top:4px}
+.bar{display:block;width:64px;height:6px;border-radius:9px;background:var(--gold);margin:14px 0 4px}
+.cat ul{list-style:none}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.cat ul .item:first-child{border-top:0}
+.dot{width:26px;height:26px;border-radius:6px;border:2.5px solid;display:grid;place-items:center;margin-top:3px}
+.dot i{width:12px;height:12px;border-radius:50%}
+.dot.v{border-color:var(--veg)}.dot.v i{background:var(--veg)}
+.dot.n{border-color:var(--non)}.dot.n i{background:var(--non)}
+.info h3{font-size:1.45rem;font-weight:500;line-height:1.25}
+.info p{color:var(--mute);font-size:1.12rem;margin-top:6px;line-height:1.55}
+.pr{text-align:right}
+.pr b{display:inline-block;background:var(--pill);color:var(--gold2);font-weight:700;font-size:1.25rem;padding:8px 18px;border-radius:99px;white-space:nowrap}
+.pr small{display:block;color:var(--mute);font-size:.82rem;margin-top:5px}
+.hide{display:none!important}
+.info-box{max-width:860px;margin:0 auto 40px;padding:0 16px}
+.order{border:1px solid #5a4318;border-radius:30px;padding:26px 22px;background:var(--card2)}
+.order h2{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:1.8rem;margin:6px 0 14px}
+.order p{color:#d9cfbd;margin:8px 0}
+.order .row{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.btn.o{background:transparent;color:var(--gold2);border:1.5px solid var(--gold)}
+.legend{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;color:#d9cfbd}
+.legend span{display:inline-flex;gap:10px;align-items:center}
+.legend .dot{width:20px;height:20px;margin:0}.legend .dot i{width:9px;height:9px}
+footer.f{text-align:center;color:var(--mute);padding:0 16px 40px;font-size:.95rem}
+/* floating category menu */
+.fab{position:fixed;right:16px;bottom:18px;z-index:40;background:var(--gold);color:#1b1206;border:0;border-radius:99px;padding:15px 24px;font:700 1.05rem 'DM Sans',sans-serif;display:flex;gap:10px;align-items:center;box-shadow:0 8px 26px rgba(0,0,0,.55);cursor:pointer}
+.fab svg{width:20px;height:20px}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;right:16px;bottom:84px;z-index:60;width:min(340px,calc(100vw - 32px));max-height:min(70vh,560px);background:#2a2724;color:#fff;border-radius:22px;padding:8px 0;overflow:auto;transform:translateY(14px) scale(.98);opacity:0;pointer-events:none;transition:.2s;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+.sheet.on{transform:none;opacity:1;pointer-events:auto}
+.sheet h4{padding:14px 22px 8px;font-size:.8rem;letter-spacing:.2em;color:var(--gold);font-weight:700}
+.sheet ul{list-style:none}
+.sheet li{border-bottom:1.5px dashed rgba(255,255,255,.28)}
+.sheet li:last-child{border:0}
+.sheet a{display:flex;justify-content:space-between;align-items:center;gap:12px;text-decoration:none;padding:17px 22px;font-weight:700;font-size:1.05rem}
+.sheet a.cur{color:var(--gold2)}
+.badge{font-style:normal;font-size:.9rem;min-width:34px;text-align:center;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.18);font-weight:700}
+.sheet li.off{display:none}
+.close{position:fixed;right:16px;bottom:18px;z-index:70;background:#2a2724;color:#fff;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:14px 26px;font:700 1.05rem 'DM Sans',sans-serif;cursor:pointer;display:none;gap:10px;align-items:center}
+.close.on{display:flex}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#fff;color:#111;padding:12px 18px;border-radius:12px;z-index:80;font-weight:500;display:none;max-width:90vw;text-align:center}
+.toast.on{display:block}
+@media (max-width:520px){.cat{padding:22px 16px 6px;border-radius:26px}.item{gap:11px}.info h3{font-size:1.3rem}.info p{font-size:1.02rem}.pr b{font-size:1.08rem;padding:7px 13px}.dot{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sheet,.scrim{transition:none}}
 </style>
-
 </head>
 <body>
-<header class="mast gutter">
-  <div class="inner">
-    <p class="kicker">Menu</p>
-    <h1>Dakar</h1>
-    <p class="tagline">Har niwale me pyar</p>
-    <p class="sub">Bengali, North Indian and Chinese.</p>
-    <div class="actions">
-      <a class="btn" href="menu/Dakar_Menu_Latest.pdf" download>Download PDF menu</a>
-      <span class="open">Open 11:00 AM to 10:00 PM</span>
-    </div>
-  </div>
-</header>
-<div class="zig" aria-hidden="true"></div>
+<div class="hero"><div class="wrap">
+<div class="kick">MENU</div>
+<h1>DAKAR</h1>
+<p class="tag">Har niwale me pyar</p>
+<p class="cui">Bengali, North Indian and Chinese.</p>
+<a class="btn" id="dl" href="Dakar_Menu_Blue_final.pdf" download="Dakar_Menu.pdf">Download PDF menu</a><br>
+<span class="open"><i></i>Open 11:00 AM to 10:00 PM</span>
+</div></div>
+<div class="scallop" aria-hidden="true"></div>
 
-<nav class="rail gutter" aria-label="Menu sections">
-  <div class="inner">
-    <div class="chips" id="chips"></div>
-    <button class="vegtoggle" id="vegtoggle" type="button" aria-pressed="false"><span class="mark veg" aria-hidden="true"></span>Veg only</button>
-  </div>
-</nav>
+<div class="bar-f"><div class="wrap">
+<button class="chip" id="fAll" aria-pressed="true">All</button>
+<button class="chip" id="fVeg" aria-pressed="false"><span class="dot v"><i></i></span>Veg only</button>
+<span class="total"><span id="tot">90</span> dishes</span>
+</div></div>
 
-<main class="gutter">
-  <div class="inner" id="menu"></div>
+<main id="menu">
+<section class="cat" id="kolkata" data-cat="kolkata"><header><span class="eb">SIGNATURE SPECIALS</span><div class="th"><h2>Kolkata&#x27;s Delight</h2><span class="cnt"><span class="c">5</span> dishes</span></div><p class="sub">in Mini Kolkata (Varanasi)</p><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Bhetki Fish Paturi</h3><p>Per piece. Bhetki fillet in a mustard paste, steamed in banana leaf.</p></div><div class="pr"><b>₹200</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Bhetki Fish Fry</h3><p>Per piece. Crisp golden-fried bhetki fillet.</p></div><div class="pr"><b>₹200</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Lollipop</h3><p>2 pieces. Crisp-fried chicken winglets tossed in spices.</p></div><div class="pr"><b>₹120</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Bhetki Fish Ball</h3><p>4 pieces. Minced bhetki rolled in crumbs and fried.</p></div><div class="pr"><b>₹150</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Cutlet</h3><p>2 pieces. Crisp vegetable cutlets, lightly spiced.</p></div><div class="pr"><b>₹70</b></div></li></ul></section>
+<section class="cat" id="bengali" data-cat="bengali"><header><span class="eb">WEEKEND SPECIAL</span><div class="th"><h2>Bengali Special</h2><span class="cnt"><span class="c">5</span> dishes</span></div><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Malai Chingri</h3><p>4 pieces of medium-sized prawn in a creamy coconut gravy.</p></div><div class="pr"><b>₹300</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Doi Potol</h3><p>Pointed gourd cooked in a mild yoghurt gravy.</p></div><div class="pr"><b>₹120</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Aloo Posto</h3><p>Potatoes cooked in a poppy-seed paste.</p></div><div class="pr"><b>₹180</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Bengali Non-Veg Thali</h3><p>Aloo Bhaja • 1 pc Fish • 2 pcs Chicken Kosha • Dal • Rice • Mishti Doi • Chatni • Roshogolla.</p></div><div class="pr"><b>₹400</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Bengali Veg Thali</h3><p>Aloo Bhaja • Aloo Posto • Doi Potol • Matar Paneer • Dal • Rice • Mishti Doi • Chatni • Roshogolla.</p></div><div class="pr"><b>₹350</b></div></li></ul></section>
+<section class="cat" id="vstart" data-cat="vstart"><header><span class="eb">VEGETARIAN</span><div class="th"><h2>Veg Starters</h2><span class="cnt"><span class="c">9</span> dishes</span></div><p class="sub">Indian and Chinese starters</p><span class="bar"></span></header><ul><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Pyaj Pakora</h3><p>Crisp onion fritters in a gram-flour batter.</p></div><div class="pr"><b>₹100</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Paneer Pakora</h3><p>Paneer cubes in a spiced besan coating.</p></div><div class="pr"><b>₹150</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Finger Fries</h3><p>Golden, crisp potato fries.</p></div><div class="pr"><b>₹100</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Chilli Paneer Dry (8 pcs)</h3><p>Paneer tossed with capsicum in chilli sauce.</p></div><div class="pr"><b>₹230</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Chilli Paneer Gravy (8 pcs)</h3><p>Paneer in a spicy Chinese gravy.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Manchurian Dry</h3><p>Crisp veg balls in a tangy garlic glaze.</p></div><div class="pr"><b>₹180</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Manchurian Gravy</h3><p>Veg balls simmered in a soy-garlic gravy.</p></div><div class="pr"><b>₹220</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Chilli Potato</h3><p>Crisp potato tossed in spicy chilli sauce.</p></div><div class="pr"><b>₹170</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Honey Chilli Potato</h3><p>Crispy potato in a sweet and spicy glaze.</p></div><div class="pr"><b>₹190</b></div></li></ul></section>
+<section class="cat" id="vmain" data-cat="vmain"><header><span class="eb">VEGETARIAN</span><div class="th"><h2>Veg Main Course</h2><span class="cnt"><span class="c">9</span> dishes</span></div><p class="sub">Indian</p><span class="bar"></span></header><ul><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Dal Fry</h3><p>Hearty arhar dal with a light tempering.</p></div><div class="pr"><b>₹120 / ₹200</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Dal Tadka</h3><p>Dal finished with a ghee, garlic and chilli tadka.</p></div><div class="pr"><b>₹140 / ₹220</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Aloo Jeera</h3><p>Potatoes sauteed with cumin.</p></div><div class="pr"><b>₹100 / ₹160</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Mix Veg</h3><p>Vegetables in a home-style gravy.</p></div><div class="pr"><b>₹140 / ₹220</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Seasonal Vegetable</h3><p>Fresh seasonal vegetables, lightly spiced.</p></div><div class="pr"><b>₹140 / ₹200</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Kadhai Paneer (4 / 8 pcs)</h3><p>Paneer with capsicum in kadhai masala.</p></div><div class="pr"><b>₹200 / ₹340</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Matar Paneer (4 / 8 pcs)</h3><p>Paneer and green peas in a tomato gravy.</p></div><div class="pr"><b>₹160 / ₹240</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Paneer Butter Masala</h3><p>Paneer in a rich, creamy tomato-butter gravy.</p></div><div class="pr"><b>₹220 / ₹350</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Paneer Bhurji</h3><p>Scrambled paneer with onion and tomato.</p></div><div class="pr"><b>₹150 / ₹250</b><small>Half / Full</small></div></li></ul></section>
+<section class="cat" id="vrice" data-cat="vrice"><header><span class="eb">VEGETARIAN</span><div class="th"><h2>Veg Chinese Rice &amp; Noodles</h2><span class="cnt"><span class="c">4</span> dishes</span></div><p class="sub">Chinese</p><span class="bar"></span></header><ul><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Fried Rice</h3><p>Wok-tossed rice with mixed vegetables.</p></div><div class="pr"><b>₹140 / ₹200</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Schezwan Rice</h3><p>Fiery fried rice in Schezwan sauce.</p></div><div class="pr"><b>₹140 / ₹200</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Noodles</h3><p>Stir-fried noodles with fresh vegetables.</p></div><div class="pr"><b>₹120 / ₹180</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Chilli Garlic Noodles</h3><p>Noodles tossed with garlic and red chilli.</p></div><div class="pr"><b>₹160 / ₹240</b><small>Half / Full</small></div></li></ul></section>
+<section class="cat" id="vthali" data-cat="vthali"><header><span class="eb">VEGETARIAN</span><div class="th"><h2>Veg Thali &amp; Combos</h2><span class="cnt"><span class="c">5</span> dishes</span></div><span class="bar"></span></header><ul><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Veg Thali</h3><p>Rice + 2 Tandoori Roti + Paneer Sabzi + Dal.</p></div><div class="pr"><b>₹160</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Chilli Paneer + Fried Rice Combo</h3><p>Chilli paneer served with fried rice.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Matar Kachori + Aloo Dum</h3><p>Crisp matar kachori with spiced aloo dum.</p></div><div class="pr"><b>₹140</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Paneer Bhurji + Paratha</h3><p>Scrambled paneer served with paratha.</p></div><div class="pr"><b>₹180</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Radha Ballavi with Aloo Dum Combo</h3><p>Bengali stuffed puri with aloo dum.</p></div><div class="pr"><b>₹140</b></div></li></ul></section>
+<section class="cat" id="nstart" data-cat="nstart"><header><span class="eb">NON-VEGETARIAN</span><div class="th"><h2>Non-Veg Starters</h2><span class="cnt"><span class="c">8</span> dishes</span></div><p class="sub">Kolkata, Indian and Chinese</p><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Cutlet (2 pcs)</h3><p>Crumb-fried Bengali fish cutlets.</p></div><div class="pr"><b>₹120</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Fingers (8 pcs)</h3><p>Crisp-fried fish fingers.</p></div><div class="pr"><b>₹200</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Fry</h3><p>Marinated fish, shallow fried.</p></div><div class="pr"><b>₹150</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Cutlet (2 pcs)</h3><p>Crumb-fried spiced chicken cutlets.</p></div><div class="pr"><b>₹120</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chilli Chicken Dry (8 pcs)</h3><p>Chicken tossed with capsicum in chilli sauce.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chilli Chicken Gravy (8 pcs)</h3><p>Chicken in a spicy Chinese gravy.</p></div><div class="pr"><b>₹260</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Chilli Dry</h3><p>Crisp fish tossed in spicy chilli sauce.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Chilli Gravy</h3><p>Fish in a spicy chilli-garlic gravy.</p></div><div class="pr"><b>₹260</b></div></li></ul></section>
+<section class="cat" id="nmain" data-cat="nmain"><header><span class="eb">NON-VEGETARIAN</span><div class="th"><h2>Non-Veg Main Course</h2><span class="cnt"><span class="c">6</span> dishes</span></div><p class="sub">Indian and Bengali</p><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Curry</h3><p>Bengali-style fish curry.</p></div><div class="pr"><b>₹200</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Sarso Fish Jhal</h3><p>Fish in a pungent mustard gravy.</p></div><div class="pr"><b>₹200</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Butter Chicken</h3><p>Chicken in a creamy tomato-butter gravy.</p></div><div class="pr"><b>₹200 / ₹320</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Kadhai Chicken</h3><p>Chicken with capsicum and kadhai masala.</p></div><div class="pr"><b>₹200 / ₹320</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Kosha</h3><p>Slow-cooked Bengali chicken, rich and spicy.</p></div><div class="pr"><b>₹200 / ₹320</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Curry</h3><p>Home-style chicken curry.</p></div><div class="pr"><b>₹180 / ₹280</b><small>Half / Full</small></div></li></ul></section>
+<section class="cat" id="meb" data-cat="meb"><header><span class="eb">NON-VEGETARIAN</span><div class="th"><h2>Mutton, Egg &amp; Biryani</h2><span class="cnt"><span class="c">4</span> dishes</span></div><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Mutton Keema Kaleji</h3><p>Minced mutton and liver, richly spiced.</p></div><div class="pr"><b>₹230 / ₹380</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Egg Curry (2 / 4 eggs)</h3><p>Eggs simmered in a spiced onion gravy.</p></div><div class="pr"><b>₹120 / ₹220</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Kolkata Style Chicken Biryani</h3><p>Fragrant, mildly spiced Kolkata-style biryani.</p></div><div class="pr"><b>₹220 / ₹400</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Kolkata Style Egg Biryani</h3><p>Kolkata-style biryani with boiled egg.</p></div><div class="pr"><b>₹220</b></div></li></ul></section>
+<section class="cat" id="nrice" data-cat="nrice"><header><span class="eb">NON-VEGETARIAN</span><div class="th"><h2>Non-Veg Chinese Rice &amp; Noodles</h2><span class="cnt"><span class="c">6</span> dishes</span></div><p class="sub">Chicken and egg</p><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Fried Rice</h3><p>Wok-tossed rice with chicken and vegetables.</p></div><div class="pr"><b>₹160 / ₹230</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Schezwan Rice</h3><p>Spicy Schezwan fried rice with chicken.</p></div><div class="pr"><b>₹170 / ₹250</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Chilli Garlic Noodles</h3><p>Noodles with chicken, garlic and chilli.</p></div><div class="pr"><b>₹160 / ₹230</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Egg Fried Rice</h3><p>Wok-tossed rice with egg and vegetables.</p></div><div class="pr"><b>₹130 / ₹200</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Egg Schezwan Rice</h3><p>Spicy Schezwan fried rice with egg.</p></div><div class="pr"><b>₹130 / ₹200</b><small>Half / Full</small></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Egg Chilli Garlic Noodles</h3><p>Noodles with egg, garlic and chilli.</p></div><div class="pr"><b>₹140 / ₹220</b><small>Half / Full</small></div></li></ul></section>
+<section class="cat" id="nthali" data-cat="nthali"><header><span class="eb">NON-VEGETARIAN</span><div class="th"><h2>Non-Veg Thali</h2><span class="cnt"><span class="c">3</span> dishes</span></div><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Egg Thali</h3><p>Rice + Egg Curry (2 pc) + 2 Tandoori Roti.</p></div><div class="pr"><b>₹160</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Thali</h3><p>Rice + Chicken Curry (2 pc) + 2 Tandoori Roti.</p></div><div class="pr"><b>₹200</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Thali</h3><p>Rice + Fish Curry (2 pc) + 2 Tandoori Roti.</p></div><div class="pr"><b>₹240</b></div></li></ul></section>
+<section class="cat" id="ncombo" data-cat="ncombo"><header><span class="eb">NON-VEGETARIAN</span><div class="th"><h2>Non-Veg Combos</h2><span class="cnt"><span class="c">9</span> dishes</span></div><p class="sub">Chicken, fish and egg</p><span class="bar"></span></header><ul><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Kadhai Chicken + 2 Tandoori Roti</h3><p>Kadhai chicken served with two rotis.</p></div><div class="pr"><b>₹260</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Curry + Jeera Rice Combo</h3><p>Chicken curry with jeera rice.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chicken Curry + Tandoori Roti (2 pcs) Combo</h3><p>Chicken curry with two tandoori rotis.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chilli Chicken with Paratha Combo</h3><p>Chilli chicken served with paratha.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Chilli Chicken with Fried Rice Combo</h3><p>Chilli chicken served with fried rice.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Chilli + Fried Rice</h3><p>Fish chilli served with fried rice.</p></div><div class="pr"><b>₹240</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Curry + Steamed Rice Combo</h3><p>Fish curry served with steamed rice.</p></div><div class="pr"><b>₹250</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Fish Jhal Combo</h3><p>Bengali fish jhal served as a meal.</p></div><div class="pr"><b>₹250</b></div></li><li class="item" data-veg="0"><span class="dot n" role="img" aria-label="Non-vegetarian"><i></i></span><div class="info"><h3>Egg Bhurji + Paratha</h3><p>Spiced scrambled eggs with paratha.</p></div><div class="pr"><b>₹160</b></div></li></ul></section>
+<section class="cat" id="breads" data-cat="breads"><header><span class="eb">TANDOORI BREADS</span><div class="th"><h2>Breads</h2><span class="cnt"><span class="c">10</span> dishes</span></div><p class="sub">Roti, naan and paratha</p><span class="bar"></span></header><ul><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Tandoori Roti</h3><p>Whole-wheat bread baked in the tandoor.</p></div><div class="pr"><b>₹25</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Butter Tandoori Roti</h3><p>Tandoori roti brushed with butter.</p></div><div class="pr"><b>₹30</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Naan</h3><p>Soft leavened bread from the tandoor.</p></div><div class="pr"><b>₹60</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Butter Naan</h3><p>Soft naan brushed with butter.</p></div><div class="pr"><b>₹70</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Butter Garlic Naan</h3><p>Naan with garlic and butter.</p></div><div class="pr"><b>₹80</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Paratha</h3><p>Layered, pan-fried whole-wheat bread.</p></div><div class="pr"><b>₹30</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Laccha Paratha</h3><p>Flaky, many-layered paratha.</p></div><div class="pr"><b>₹50</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Butter Laccha Paratha</h3><p>Flaky laccha paratha with butter.</p></div><div class="pr"><b>₹60</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Tandoori Aloo Paratha</h3><p>Tandoor-baked, stuffed with spiced potato.</p></div><div class="pr"><b>₹80</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Butter Tandoori Aloo Paratha</h3><p>Aloo paratha finished with butter.</p></div><div class="pr"><b>₹90</b></div></li></ul></section>
+<section class="cat" id="rice" data-cat="rice"><header><span class="eb">RICE</span><div class="th"><h2>Rice</h2><span class="cnt"><span class="c">2</span> dishes</span></div><span class="bar"></span></header><ul><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Jeera Rice</h3><p>Basmati rice tempered with cumin.</p></div><div class="pr"><b>₹120 / ₹200</b><small>Half / Full</small></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Steamed Rice (Q / H / F)</h3><p>Plain steamed rice: Quarter / Half / Full.</p></div><div class="pr"><b>₹80 / ₹120 / ₹180</b><small>Qtr / Half / Full</small></div></li></ul></section>
+<section class="cat" id="salad" data-cat="salad"><header><span class="eb">SALAD &amp; PAPAD</span><div class="th"><h2>Salad &amp; Papad</h2><span class="cnt"><span class="c">5</span> dishes</span></div><span class="bar"></span></header><ul><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Papad (Dry)</h3><p>Roasted crisp lentil wafer.</p></div><div class="pr"><b>₹20</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Papad (Fried)</h3><p>Deep-fried crisp lentil wafer.</p></div><div class="pr"><b>₹30</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Raita (Boondi)</h3><p>Chilled curd with crisp boondi.</p></div><div class="pr"><b>₹50</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Onion Salad</h3><p>Sliced onion with lemon and green chilli.</p></div><div class="pr"><b>₹40</b></div></li><li class="item" data-veg="1"><span class="dot v" role="img" aria-label="Vegetarian"><i></i></span><div class="info"><h3>Mix Salad</h3><p>Cucumber, tomato and onion, freshly cut.</p></div><div class="pr"><b>₹80</b></div></li></ul></section>
 </main>
 
-<footer class="gutter">
-  <div class="inner">
-    <h2>Order from Dakar</h2>
-    <p>Call or WhatsApp</p>
-    <span class="contact">9119952533</span>
-    <p>Open 11:00 AM to 10:00 PM. Prices are in Indian rupees. Please tell us about any allergies when you order.</p>
-    <div class="legend">
-      <span><i class="mark veg" aria-hidden="true"></i>Vegetarian</span>
-      <span><i class="mark" aria-hidden="true"></i>Non-vegetarian (egg included)</span>
-    </div>
-  </div>
-</footer>
+<div class="info-box"><div class="order">
+<span class="eb">ORDER</span>
+<h2>Call or WhatsApp</h2>
+<p>Dakar, Lanka, Varanasi. Open 11:00 AM to 10:00 PM.</p>
+<div class="row"><a class="btn" href="tel:+919119952533">Call 9119952533</a><a class="btn o" href="https://wa.me/919119952533" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="legend"><span><span class="dot v"><i></i></span>Vegetarian</span><span><span class="dot n"><i></i></span>Non-vegetarian (egg included)</span></div>
+<p style="margin-top:16px;color:var(--mute)">All prices are in Indian rupees. Where two prices are shown: Half / Full. Please mention any allergies when ordering.</p>
+</div></div>
+<footer class="f">Dakar · Lanka, Varanasi · 9119952533</footer>
+
+<button class="fab" id="fab" aria-haspopup="true" aria-expanded="false" aria-controls="sheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+<div class="scrim" id="scrim"></div>
+<nav class="sheet" id="sheet" aria-label="Menu categories"><h4>JUMP TO</h4><ul>
+<li><a href="#kolkata" data-go="kolkata"><span>Kolkata&#x27;s Delight</span><em class="badge" data-count="kolkata">5</em></a></li>
+<li><a href="#bengali" data-go="bengali"><span>Bengali Special</span><em class="badge" data-count="bengali">5</em></a></li>
+<li><a href="#vstart" data-go="vstart"><span>Veg Starters</span><em class="badge" data-count="vstart">9</em></a></li>
+<li><a href="#vmain" data-go="vmain"><span>Veg Main Course</span><em class="badge" data-count="vmain">9</em></a></li>
+<li><a href="#vrice" data-go="vrice"><span>Veg Chinese Rice &amp; Noodles</span><em class="badge" data-count="vrice">4</em></a></li>
+<li><a href="#vthali" data-go="vthali"><span>Veg Thali &amp; Combos</span><em class="badge" data-count="vthali">5</em></a></li>
+<li><a href="#nstart" data-go="nstart"><span>Non-Veg Starters</span><em class="badge" data-count="nstart">8</em></a></li>
+<li><a href="#nmain" data-go="nmain"><span>Non-Veg Main Course</span><em class="badge" data-count="nmain">6</em></a></li>
+<li><a href="#meb" data-go="meb"><span>Mutton, Egg &amp; Biryani</span><em class="badge" data-count="meb">4</em></a></li>
+<li><a href="#nrice" data-go="nrice"><span>Non-Veg Chinese Rice &amp; Noodles</span><em class="badge" data-count="nrice">6</em></a></li>
+<li><a href="#nthali" data-go="nthali"><span>Non-Veg Thali</span><em class="badge" data-count="nthali">3</em></a></li>
+<li><a href="#ncombo" data-go="ncombo"><span>Non-Veg Combos</span><em class="badge" data-count="ncombo">9</em></a></li>
+<li><a href="#breads" data-go="breads"><span>Breads</span><em class="badge" data-count="breads">10</em></a></li>
+<li><a href="#rice" data-go="rice"><span>Rice</span><em class="badge" data-count="rice">2</em></a></li>
+<li><a href="#salad" data-go="salad"><span>Salad &amp; Papad</span><em class="badge" data-count="salad">5</em></a></li>
+</ul></nav>
+<button class="close" id="close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>Close</button>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-/* ---- Edit the menu here. v: true = vegetarian. p = one price; q / h / f = quarter / half / full price; u = small note under the price; d = description; t = tag; ask: true = no price shown. feature: true = tinted panel, eyebrow = small label above the title. ---- */
-var MENU = [
-  {
-    "id": "weekend",
-    "title": "Bengali Special",
-    "eyebrow": "Weekend special",
-    "feature": true,
-    "items": [
-      {
-        "n": "Malai Chingri",
-        "v": false,
-        "p": 300,
-        "d": "4 pieces of medium-sized prawn in a creamy coconut gravy."
-      },
-      {
-        "n": "Doi Potol",
-        "v": true,
-        "p": 100,
-        "d": "Pointed gourd cooked in a light yoghurt gravy."
-      },
-      {
-        "n": "Aloo Posto",
-        "v": true,
-        "p": 150,
-        "d": "Potatoes in a poppy-seed paste."
-      },
-      {
-        "n": "Bengali Non-Veg Thali",
-        "v": false,
-        "p": 400,
-        "d": "Aloo bhaja, 1 piece fish, 2 pieces chicken kosha, dal, bhaat, mishti doi, chatni and roshogolla."
-      },
-      {
-        "n": "Bengali Veg Thali",
-        "v": true,
-        "p": 350,
-        "d": "Aloo bhaja, aloo posto, doi potol, matar paneer, dal, bhaat, mishti doi, chatni and roshogolla."
-      }
-    ]
-  },
-  {
-    "id": "kolkata",
-    "title": "Kolkata's Delight",
-    "eyebrow": "In Mini Kolkata (Varanasi)",
-    "feature": true,
-    "items": [
-      {
-        "n": "Bhetki Fish Paturi",
-        "v": false,
-        "p": 200,
-        "u": "per piece"
-      },
-      {
-        "n": "Bhetki Fish Fry",
-        "v": false,
-        "p": 200,
-        "u": "per piece"
-      },
-      {
-        "n": "Chicken Lollipop",
-        "v": false,
-        "p": 120,
-        "u": "2 pieces"
-      },
-      {
-        "n": "Bhetki Fish Ball",
-        "v": false,
-        "p": 150,
-        "u": "4 pieces"
-      },
-      {
-        "n": "Veg Cutlet",
-        "v": true,
-        "p": 70,
-        "u": "2 pieces"
-      }
-    ]
-  },
-  {
-    "id": "starters",
-    "title": "Starters",
-    "items": [
-      {
-        "n": "Pyaj Pakora",
-        "v": true,
-        "p": 100,
-        "d": "Crisp onion fritters in a gram-flour batter"
-      },
-      {
-        "n": "Paneer Pakora",
-        "v": true,
-        "p": 150,
-        "d": "Paneer cubes in a spiced besan coating"
-      },
-      {
-        "n": "Finger Fries",
-        "v": true,
-        "p": 100,
-        "d": "Golden, crisp potato fries"
-      },
-      {
-        "n": "Chilli Paneer Dry",
-        "v": true,
-        "p": 230,
-        "u": "8 pieces",
-        "d": "Paneer tossed with capsicum in chilli sauce"
-      },
-      {
-        "n": "Chilli Paneer Gravy",
-        "v": true,
-        "p": 240,
-        "u": "8 pieces",
-        "d": "Paneer in a spicy Indo-Chinese gravy"
-      },
-      {
-        "n": "Veg Manchurian Dry",
-        "v": true,
-        "p": 180,
-        "d": "Crisp veg balls in a tangy garlic glaze"
-      },
-      {
-        "n": "Veg Manchurian Gravy",
-        "v": true,
-        "p": 220,
-        "d": "Veg balls simmered in a soy-garlic gravy"
-      },
-      {
-        "n": "Chilli Potato",
-        "v": true,
-        "p": 170,
-        "d": "Crisp potato tossed in spicy chilli sauce"
-      },
-      {
-        "n": "Honey Chilli Potato",
-        "v": true,
-        "p": 190,
-        "d": "Crispy potato in a sweet and spicy glaze"
-      },
-      {
-        "n": "Fish Cutlet",
-        "v": false,
-        "p": 120,
-        "u": "2 pieces",
-        "d": "Crumb-fried Bengali fish cutlets"
-      },
-      {
-        "n": "Fish Fingers",
-        "v": false,
-        "p": 200,
-        "u": "8 pieces",
-        "d": "Crisp-fried fish fingers"
-      },
-      {
-        "n": "Fish Fry",
-        "v": false,
-        "p": 150,
-        "d": "Marinated fish, shallow fried"
-      },
-      {
-        "n": "Chicken Cutlet",
-        "v": false,
-        "p": 120,
-        "u": "2 pieces",
-        "d": "Crumb-fried spiced chicken cutlets"
-      },
-      {
-        "n": "Chilli Chicken Dry",
-        "v": false,
-        "p": 240,
-        "u": "8 pieces",
-        "d": "Chicken tossed with capsicum in chilli sauce"
-      },
-      {
-        "n": "Chilli Chicken Gravy",
-        "v": false,
-        "p": 260,
-        "u": "8 pieces",
-        "d": "Chicken in a spicy Indo-Chinese gravy"
-      },
-      {
-        "n": "Fish Chilli Dry",
-        "v": false,
-        "p": 240,
-        "d": "Crisp fish tossed in spicy chilli sauce"
-      },
-      {
-        "n": "Fish Chilli Gravy",
-        "v": false,
-        "p": 260,
-        "d": "Fish in a spicy chilli-garlic gravy"
-      }
-    ]
-  },
-  {
-    "id": "mains",
-    "title": "Main Course",
-    "items": [
-      {
-        "n": "Dal Fry",
-        "v": true,
-        "h": 120,
-        "f": 200,
-        "d": "Hearty arhar dal with a light tempering"
-      },
-      {
-        "n": "Dal Tadka",
-        "v": true,
-        "h": 140,
-        "f": 220,
-        "d": "Dal finished with a ghee, garlic and chilli tadka"
-      },
-      {
-        "n": "Aloo Jeera",
-        "v": true,
-        "h": 100,
-        "f": 160,
-        "d": "Potatoes sauteed with cumin"
-      },
-      {
-        "n": "Mix Veg",
-        "v": true,
-        "h": 140,
-        "f": 220,
-        "d": "Vegetables in a home-style gravy"
-      },
-      {
-        "n": "Seasonal Vegetable",
-        "v": true,
-        "h": 140,
-        "f": 200,
-        "d": "Fresh seasonal vegetables, lightly spiced"
-      },
-      {
-        "n": "Kadhai Paneer",
-        "v": true,
-        "h": 200,
-        "f": 340,
-        "u": "Half 4 pcs, Full 8 pcs",
-        "d": "Paneer with capsicum in kadhai masala"
-      },
-      {
-        "n": "Matar Paneer",
-        "v": true,
-        "h": 160,
-        "f": 240,
-        "u": "Half 4 pcs, Full 8 pcs",
-        "d": "Paneer and green peas in a tomato gravy"
-      },
-      {
-        "n": "Paneer Butter Masala",
-        "v": true,
-        "h": 220,
-        "f": 350,
-        "d": "Paneer in a rich, creamy tomato-butter gravy"
-      },
-      {
-        "n": "Paneer Bhurji",
-        "v": true,
-        "h": 150,
-        "f": 250,
-        "d": "Scrambled paneer with onion and tomato"
-      },
-      {
-        "n": "Fish Curry",
-        "v": false,
-        "p": 200,
-        "d": "Bengali-style fish curry"
-      },
-      {
-        "n": "Sarso Fish Jhal",
-        "v": false,
-        "p": 200,
-        "d": "Fish in a pungent mustard gravy"
-      },
-      {
-        "n": "Butter Chicken",
-        "v": false,
-        "h": 200,
-        "f": 320,
-        "d": "Chicken in a creamy tomato-butter gravy"
-      },
-      {
-        "n": "Kadhai Chicken",
-        "v": false,
-        "h": 200,
-        "f": 320,
-        "d": "Chicken with capsicum and kadhai masala"
-      },
-      {
-        "n": "Chicken Kosha",
-        "v": false,
-        "h": 200,
-        "f": 320,
-        "d": "Slow-cooked Bengali chicken, rich and spicy"
-      },
-      {
-        "n": "Chicken Curry",
-        "v": false,
-        "h": 180,
-        "f": 280,
-        "d": "Home-style chicken curry"
-      },
-      {
-        "n": "Mutton Keema Kaleji",
-        "v": false,
-        "h": 230,
-        "f": 380,
-        "d": "Minced mutton and liver, richly spiced"
-      },
-      {
-        "n": "Egg Curry",
-        "v": false,
-        "h": 120,
-        "f": 220,
-        "u": "Half 2 eggs, Full 4 eggs",
-        "d": "Eggs simmered in a spiced onion gravy"
-      }
-    ],
-    "note": "Half and full portions."
-  },
-  {
-    "id": "biryani",
-    "title": "Biryani",
-    "items": [
-      {
-        "n": "Kolkata Style Chicken Biryani",
-        "v": false,
-        "h": 220,
-        "f": 400,
-        "d": "Fragrant, mildly spiced Kolkata-style biryani"
-      },
-      {
-        "n": "Kolkata Style Egg Biryani",
-        "v": false,
-        "p": 220,
-        "d": "Kolkata-style biryani with boiled egg"
-      }
-    ]
-  },
-  {
-    "id": "noodles",
-    "title": "Indo-Chinese Rice & Noodles",
-    "items": [
-      {
-        "n": "Veg Fried Rice",
-        "v": true,
-        "h": 140,
-        "f": 200,
-        "d": "Wok-tossed rice with mixed vegetables"
-      },
-      {
-        "n": "Veg Schezwan Rice",
-        "v": true,
-        "h": 140,
-        "f": 200,
-        "d": "Fiery fried rice in Schezwan sauce"
-      },
-      {
-        "n": "Veg Noodles",
-        "v": true,
-        "h": 120,
-        "f": 180,
-        "d": "Stir-fried noodles with fresh vegetables"
-      },
-      {
-        "n": "Veg Chilli Garlic Noodles",
-        "v": true,
-        "h": 160,
-        "f": 240,
-        "d": "Noodles tossed with garlic and red chilli"
-      },
-      {
-        "n": "Chicken Fried Rice",
-        "v": false,
-        "h": 150,
-        "f": 220,
-        "d": "Wok-tossed rice with chicken and vegetables"
-      },
-      {
-        "n": "Chicken Schezwan Rice",
-        "v": false,
-        "h": 160,
-        "f": 240,
-        "d": "Spicy Schezwan fried rice with chicken"
-      },
-      {
-        "n": "Chicken Chilli Garlic Noodles",
-        "v": false,
-        "h": 150,
-        "f": 220,
-        "d": "Noodles with chicken, garlic and chilli"
-      },
-      {
-        "n": "Egg Fried Rice",
-        "v": false,
-        "h": 120,
-        "f": 180,
-        "d": "Wok-tossed rice with egg and vegetables"
-      },
-      {
-        "n": "Egg Schezwan Rice",
-        "v": false,
-        "h": 120,
-        "f": 180,
-        "d": "Spicy Schezwan fried rice with egg"
-      },
-      {
-        "n": "Egg Chilli Garlic Noodles",
-        "v": false,
-        "h": 130,
-        "f": 200,
-        "d": "Noodles with egg, garlic and chilli"
-      }
-    ],
-    "note": "Half and full portions."
-  },
-  {
-    "id": "thali",
-    "title": "Thali",
-    "items": [
-      {
-        "n": "Veg Thali",
-        "v": true,
-        "p": 160,
-        "d": "Rice + 2 Tandoori Roti + Paneer Sabzi + Dal"
-      },
-      {
-        "n": "Egg Thali",
-        "v": false,
-        "p": 160,
-        "d": "Rice + Egg Curry (2 pc) + 2 Tandoori Roti"
-      },
-      {
-        "n": "Chicken Thali",
-        "v": false,
-        "p": 200,
-        "d": "Rice + Chicken Curry (2 pc) + 2 Tandoori Roti"
-      },
-      {
-        "n": "Fish Thali",
-        "v": false,
-        "p": 240,
-        "d": "Rice + Fish Curry (2 pc) + 2 Tandoori Roti"
-      }
-    ]
-  },
-  {
-    "id": "combos",
-    "title": "Combos",
-    "items": [
-      {
-        "n": "Chilli Paneer + Fried Rice Combo",
-        "v": true,
-        "p": 240,
-        "d": "Chilli paneer served with fried rice"
-      },
-      {
-        "n": "Matar Kachori + Aloo Dum",
-        "v": true,
-        "p": 140,
-        "d": "Crisp matar kachori with spiced aloo dum"
-      },
-      {
-        "n": "Paneer Bhurji + Paratha",
-        "v": true,
-        "p": 180,
-        "d": "Scrambled paneer served with paratha"
-      },
-      {
-        "n": "Radha Ballavi with Aloo Dum Combo",
-        "v": true,
-        "p": 140,
-        "d": "Bengali stuffed puri with aloo dum"
-      },
-      {
-        "n": "Kadhai Chicken + 2 Tandoori Roti",
-        "v": false,
-        "p": 260,
-        "d": "Kadhai chicken served with two rotis"
-      },
-      {
-        "n": "Chicken Curry + Jeera rice Combo",
-        "v": false,
-        "p": 240,
-        "d": "Chicken curry with jeera rice"
-      },
-      {
-        "n": "Chicken Curry + Tandoori Roti Combo",
-        "v": false,
-        "p": 240,
-        "u": "2 pieces roti",
-        "d": "Chicken curry with two tandoori rotis"
-      },
-      {
-        "n": "Chilli Chicken with Paratha Combo",
-        "v": false,
-        "p": 240,
-        "d": "Chilli chicken served with paratha"
-      },
-      {
-        "n": "Chilli Chicken with Fried Rice Combo",
-        "v": false,
-        "p": 240,
-        "d": "Chilli chicken served with fried rice"
-      },
-      {
-        "n": "Fish Chilli + Fried Rice",
-        "v": false,
-        "p": 240,
-        "d": "Fish chilli served with fried rice"
-      },
-      {
-        "n": "Fish Curry + Steamed Rice Combo",
-        "v": false,
-        "p": 250,
-        "d": "Fish curry served with steamed rice"
-      },
-      {
-        "n": "Fish Jhal Combo",
-        "v": false,
-        "p": 250,
-        "d": "Bengali fish jhal served as a meal"
-      },
-      {
-        "n": "Egg Bhurji + Paratha",
-        "v": false,
-        "p": 160,
-        "d": "Spiced scrambled eggs with paratha"
-      }
-    ]
-  },
-  {
-    "id": "breads",
-    "title": "Breads",
-    "items": [
-      {
-        "n": "Tandoori Roti",
-        "v": true,
-        "p": 25,
-        "d": "Whole-wheat bread baked in the tandoor"
-      },
-      {
-        "n": "Butter Tandoori Roti",
-        "v": true,
-        "p": 30,
-        "d": "Tandoori roti brushed with butter"
-      },
-      {
-        "n": "Naan",
-        "v": true,
-        "p": 60,
-        "d": "Soft leavened bread from the tandoor"
-      },
-      {
-        "n": "Butter Naan",
-        "v": true,
-        "p": 70,
-        "d": "Soft naan brushed with butter"
-      },
-      {
-        "n": "Butter Garlic Naan",
-        "v": true,
-        "p": 80,
-        "d": "Naan with garlic and butter"
-      },
-      {
-        "n": "Paratha",
-        "v": true,
-        "p": 30,
-        "d": "Layered, pan-fried whole-wheat bread"
-      },
-      {
-        "n": "Laccha Paratha",
-        "v": true,
-        "p": 50,
-        "d": "Flaky, many-layered paratha"
-      },
-      {
-        "n": "Butter Laccha Paratha",
-        "v": true,
-        "p": 60,
-        "d": "Flaky laccha paratha with butter"
-      },
-      {
-        "n": "Tandoori Aloo Paratha",
-        "v": true,
-        "p": 80,
-        "d": "Tandoor-baked, stuffed with spiced potato"
-      },
-      {
-        "n": "Butter Tandoori Aloo Paratha",
-        "v": true,
-        "p": 90,
-        "d": "Aloo paratha finished with butter"
-      }
-    ]
-  },
-  {
-    "id": "rice",
-    "title": "Rice",
-    "items": [
-      {
-        "n": "Jeera Rice",
-        "v": true,
-        "h": 120,
-        "f": 200,
-        "d": "Basmati rice tempered with cumin"
-      },
-      {
-        "n": "Steamed Rice",
-        "v": true,
-        "q": 80,
-        "h": 120,
-        "f": 180,
-        "d": "Plain steamed rice."
-      }
-    ],
-    "note": "Plain rice in quarter, half and full portions."
-  },
-  {
-    "id": "salad",
-    "title": "Salad & Papad",
-    "items": [
-      {
-        "n": "Papad (Dry)",
-        "v": true,
-        "p": 20,
-        "d": "Roasted crisp lentil wafer"
-      },
-      {
-        "n": "Papad (Fried)",
-        "v": true,
-        "p": 30,
-        "d": "Deep-fried crisp lentil wafer"
-      },
-      {
-        "n": "Raita (Boondi)",
-        "v": true,
-        "p": 50,
-        "d": "Chilled curd with crisp boondi"
-      },
-      {
-        "n": "Onion Salad",
-        "v": true,
-        "p": 40,
-        "d": "Sliced onion with lemon and green chilli"
-      },
-      {
-        "n": "Mix Salad",
-        "v": true,
-        "p": 80,
-        "d": "Cucumber, tomato and onion, freshly cut"
-      }
-    ]
-  }
-];
-
-(function () {
-  var menuEl = document.getElementById("menu");
-  var chipsEl = document.getElementById("chips");
-  var toggle = document.getElementById("vegtoggle");
-  var vegOnly = false;
-  var active = "all";
-  var allChip = null;
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
-  function pv(label, val) {
-    var s = el("span", "pv");
-    if (label) s.appendChild(el("small", null, label));
-    s.appendChild(document.createTextNode("₹" + val));
-    return s;
-  }
-  function priceNode(d) {
-    var w = el("div", "prices");
-    if (d.ask) {
-      w.appendChild(el("span", "pv ask", "Ask us"));
-    } else if (d.q != null || d.h != null || d.f != null) {
-      if (d.q != null) w.appendChild(pv("Qtr", d.q));
-      if (d.h != null) w.appendChild(pv("Half", d.h));
-      if (d.f != null) w.appendChild(pv("Full", d.f));
-    } else {
-      w.appendChild(pv(null, d.p));
-    }
-    if (d.u) w.appendChild(el("span", "unit", d.u));
-    return w;
-  }
-
-  allChip = el("button", "chip", "All");
-  allChip.type = "button";
-  allChip.addEventListener("click", function () { selectSection("all"); });
-  chipsEl.appendChild(allChip);
-
-  MENU.forEach(function (sec, i) {
-    var s = el("section", sec.feature ? "feature" : null);
-    s.id = "sec-" + sec.id;
-    if (sec.eyebrow) s.appendChild(el("p", "eyebrow", sec.eyebrow));
-    var head = el("div", "sec-head");
-    head.appendChild(el("h2", null, sec.title));
-    var count = el("span", "count");
-    head.appendChild(count);
-    s.appendChild(head);
-    if (sec.note) s.appendChild(el("p", "sec-note", sec.note));
-    var ul = el("ul", "dishes");
-    sec.items.forEach(function (d) {
-      var li = el("li", "dish");
-      li.dataset.veg = d.v ? "1" : "0";
-      var mark = el("span", "mark" + (d.v ? " veg" : ""));
-      mark.setAttribute("role", "img");
-      mark.setAttribute("aria-label", d.v ? "Vegetarian" : "Non-vegetarian");
-      var body = el("div");
-      body.appendChild(el("h3", null, d.n));
-      if (d.d) body.appendChild(el("p", null, d.d));
-      if (d.t) body.appendChild(el("span", "tag", d.t));
-      li.appendChild(mark); li.appendChild(body); li.appendChild(priceNode(d));
-      ul.appendChild(li);
-    });
-    s.appendChild(ul);
-    menuEl.appendChild(s);
-
-    var chip = el("button", "chip", sec.title);
-    chip.type = "button";
-    chip.addEventListener("click", function () { selectSection(sec.id); });
-    chipsEl.appendChild(chip);
-    sec._el = s; sec._chip = chip; sec._count = count;
-  });
-
-  var emptyMsg = el("p", "empty", "No vegetarian dishes found. Turn off the filter to see everything.");
-  emptyMsg.hidden = true;
-  menuEl.appendChild(emptyMsg);
-
-  function applyFilter() {
-    var shown = 0;
-    MENU.forEach(function (sec) {
-      var n = 0;
-      sec._el.querySelectorAll(".dish").forEach(function (li) {
-        var hide = vegOnly && li.dataset.veg === "0";
-        li.hidden = hide;
-        if (!hide) n++;
-      });
-      sec._el.hidden = n === 0 || (active !== "all" && active !== sec.id);
-      sec._chip.hidden = n === 0;
-      sec._count.textContent = n + (n === 1 ? " dish" : " dishes");
-      shown += n;
-    });
-    if (active !== "all") {
-      var cs = MENU.filter(function (x) { return x.id === active; })[0];
-      if (cs && cs._chip.hidden) { active = "all"; applyFilter(); return; }
-    }
-    emptyMsg.hidden = shown !== 0;
-    updateChips();
-  }
-
-  function updateChips() {
-    var cur = allChip;
-    allChip.setAttribute("aria-current", active === "all" ? "true" : "false");
-    MENU.forEach(function (sec) {
-      var on = active === sec.id;
-      sec._chip.setAttribute("aria-current", on ? "true" : "false");
-      if (on) cur = sec._chip;
-    });
-    var left = cur.getBoundingClientRect().left - chipsEl.getBoundingClientRect().left + chipsEl.scrollLeft;
-    chipsEl.scrollTo({ left: left - chipsEl.clientWidth / 2 + cur.offsetWidth / 2 });
-  }
-
-  function selectSection(id) {
-    active = id;
-    applyFilter();
-    try {
-      window.scrollTo({ top: Math.max(0, menuEl.getBoundingClientRect().top + window.pageYOffset - 70) });
-    } catch (e) {}
-  }
-
-  toggle.addEventListener("click", function () {
-    vegOnly = !vegOnly;
-    toggle.setAttribute("aria-pressed", vegOnly ? "true" : "false");
-    applyFilter();
-  });
-  applyFilter();
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var sheet=$('#sheet'),scrim=$('#scrim'),fab=$('#fab'),closeB=$('#close');
+function openMenu(o){sheet.classList.toggle('on',o);scrim.classList.toggle('on',o);closeB.classList.toggle('on',o);fab.style.visibility=o?'hidden':'visible';fab.setAttribute('aria-expanded',o)}
+fab.onclick=function(){openMenu(true)};closeB.onclick=scrim.onclick=function(){openMenu(false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')openMenu(false)});
+$$('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('data-go'));openMenu(false);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});}})});
+// veg filter
+var vegOnly=false;
+function apply(){var total=0;
+ $$('.cat').forEach(function(c){var shown=0;$$('.item',c).forEach(function(i){var hide=vegOnly&&i.getAttribute('data-veg')!=='1';i.classList.toggle('hide',hide);if(!hide)shown++});
+  c.classList.toggle('hide',shown===0);$('.c',c).textContent=shown;var b=$('[data-count="'+c.id+'"]');b.textContent=shown;b.closest('li').classList.toggle('off',shown===0);total+=shown});
+ $('#tot').textContent=total;$('#fAll').setAttribute('aria-pressed',!vegOnly);$('#fVeg').setAttribute('aria-pressed',vegOnly)}
+$('#fAll').onclick=function(){vegOnly=false;apply()};
+$('#fVeg').onclick=function(){vegOnly=!vegOnly;apply()};
+// highlight current category in the list
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){$$('.sheet a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('data-go')===en.target.id)})}})},{rootMargin:'-30% 0px -60% 0px'});$$('.cat').forEach(function(c){io.observe(c)})}
+// PDF download with a friendly fallback
+var dl=$('#dl');
+dl.addEventListener('click',function(e){
+ if(!window.fetch||location.protocol==='file:')return;
+ e.preventDefault();var u=dl.getAttribute('href');
+ fetch(u,{method:'HEAD',cache:'no-store'}).then(function(r){
+  if(!r.ok)throw 0;var a=document.createElement('a');a.href=u;a.download='Dakar_Menu.pdf';document.body.appendChild(a);a.click();a.remove();
+ }).catch(function(){var t=$('#toast');t.textContent='The PDF is not available right now. Please call 9119952533.';t.classList.add('on');setTimeout(function(){t.classList.remove('on')},4500)});
+});
 })();
 </script>
 </body>
